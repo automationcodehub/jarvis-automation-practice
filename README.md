@@ -70,13 +70,30 @@ Open **Dashboard ? Software Testing ? Testing Module ? Course ? Syllabus ? Topic
 | Security Testing | 8 | 72 | 1 |
 | **Total** | **55** | **536** | **14** |
 
-The 536 syllabus entries include 11 links to existing Automation Practice Lab modules. Those modules use their existing completion state and are counted separately from the 14 published course lessons. Boundary Value Analysis reuses the existing Manual Testing starter and its saved state.
+The table counts the original Software Testing syllabus catalog. The selectable tool-language track below is counted separately. The 536 syllabus entries include 11 links to existing Automation Practice Lab modules. Those modules use their existing completion state and are counted separately from the 14 published course lessons. Boundary Value Analysis reuses the existing Manual Testing starter and its saved state.
 
 - `#category/testing` displays the seven modules. `#testing/automation` opens the automation course list. `#testing/automation/selenium-java?section=syllabus` opens a syllabus. `#testing/automation/selenium-java/explicit-waits` opens a published lesson.
 - `#testing/automation/automation-practice-lab?section=practice` integrates the original lab. `#lab`, the old lab alias, and the 11 direct module fragments remain valid. Legacy Software Testing tool URLs map to relevant courses. Existing Manual Testing topic URLs still work.
 - `js/testing-syllabus.js` defines syllabus stages separately from `js/testing-content.js`. `js/testing-catalog.js` resolves routes and builds the search index. `js/testing-pages.js` and `js/testing-exercises.js` render pages and run fixture exercises.
 - Course completion counts published lessons only. Bookmarks and progress use the existing learning storage key. Markdown downloads contain the authored syllabus or published lesson content and are generated in the browser.
 - ETL exercises reconcile editable fictional CSV datasets. Performance lessons analyze recorded metrics and send no load. SQL exercises filter or group sample rows in the browser. The security lesson evaluates a fictional permission matrix without sending requests. The mock API runs inside the existing practice page and has no HTTP service behind it.
+
+## Dynamic Automation Testing courses
+
+Open **Dashboard ? Software Testing ? Automation Testing**. Type a tool or tool and language in the search field, or use the two selectors. Use Arrow keys and Enter in the suggestion list. Choosing a new tool selects its recommended language; the language field can then be changed independently.
+
+| Tool | Languages | Default |
+| --- | --- | --- |
+| Selenium | Java, Python, C#, JavaScript, Ruby, Kotlin using Java bindings | Java |
+| Playwright | TypeScript, JavaScript, Python, Java, C# | TypeScript |
+| Cypress | JavaScript, TypeScript | JavaScript |
+
+There are 13 selectable courses and syllabuses. The new track publishes 19 binding-specific lessons and 19 runnable-in-their-tool examples. All 13 courses have a text-input lesson. The six priority combinations also have a synchronization lesson. Planned examples say **Coming Soon** and cannot be marked complete.
+
+- `#testing/automation` uses the saved tool and language selection. A URL such as `#testing/automation/tool/playwright/java` opens a specific course without changing that preference. The `?section=examples` and `?section=practice&scenario=echo` suffixes link to specific content.
+- `jarvis-automation-tool` and `jarvis-automation-language` store explicit selections. Learning progress and bookmarks remain in the shared learning store, keyed by course and published lesson. Existing published lesson links, Appium, framework development and the original lab routes remain available.
+- `js/automation-catalog.js` defines tools, bindings, defaults, installation references, framework mappings and syllabuses. `js/automation-examples.js` contains binding-specific code. `js/automation-pages.js` renders the selector, course sections and practice scenarios using the existing lab controls.
+- Each course can download a Markdown syllabus with its setup commands and published examples. The examples run in a separate tool project against the local Jarvis preview. The GitHub Pages site itself has no automation runner.
 
 ## Routes and architecture
 

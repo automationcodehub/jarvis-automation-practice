@@ -4,6 +4,7 @@ import {modules} from './catalog.js';
 import {escape,button,field,result,select,highlightCode} from './ui.js';
 import {testingModules,testingSearch,resolveTesting} from './testing-catalog.js';
 import {renderTestingPage} from './testing-pages.js';
+import {automationIndex,automationPublished,resolveAutomation,renderAutomation} from './automation-pages.js';
 
 const icons = {
   code:'M8 6 2 12l6 6m8-12 6 6-6 6M14 4l-4 16',
@@ -41,10 +42,11 @@ for (const module of modules) items.push({
   type:'Practice module',title:module.title,description:module.description,href:'#'+module.id,
   keywords:[module.concept,module.how,module.use,module.assignment,...module.positive,...module.negative].join(' ')
 });
-items.push(...testingSearch);
+items.push(...testingSearch,...automationIndex);
 const byHref=new Map(items.map(item=>[item.href,item]));
 const readyTopics=new Set(hubCatalog.flatMap(category=>category.technologies.flatMap(tech=>
   (courses[category.id+'/'+tech.id]?.topics ?? []).filter(topic=>!topic.status).map(topic=>learnRoute(category.id,tech.id,topic.id)))));
+for (const href of automationPublished) readyTopics.add(href);
 for (const module of testingModules) {
   for (const course of module.courses) for (const topic of course.published) readyTopics.add(topic.storage);
 }
@@ -203,6 +205,11 @@ export function createHub({root,storage,announce,labCompleted}) {
   function render(route,signal) {
     const [path,parameters='']=route.split('?');
     const [kind,cid,tid,topicId,...extra]=path.split('/');
+    const automation=resolveAutomation(path,storage);
+    if(automation){
+      renderAutomation({root,course:automation,params:new URLSearchParams(parameters),signal,icon,learning,storage,announce});
+      return true;
+    }
     const testing=resolveTesting(path);
     if(testing){
       renderTestingPage({root,route:testing,params:new URLSearchParams(parameters),signal,icon,learning,announce,labCompleted});

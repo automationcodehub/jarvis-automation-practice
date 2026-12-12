@@ -70,3 +70,21 @@
 .testing-data-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #testing-course-panel>.hub-lesson-grid{margin-bottom:13px}
 @media(max-width:460px){.testing-module-card h2{overflow-wrap:anywhere}.testing-data-grid{grid-template-columns:minmax(0,1fr)}}
+.automation-controls{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.automation-controls label,.automation-combobox{display:grid;min-width:0;gap:5px}
+.automation-controls input,.automation-controls select{width:100%;min-width:0}
+.automation-combobox{position:relative}
+.automation-suggestions{position:absolute;z-index:4;top:100%;left:0;right:0;max-height:16rem;overflow:auto;list-style:none;margin:3px 0 0;padding:4px;background:var(--panel);border:1px solid var(--control-line);border-radius:8px;box-shadow:0 5px 14px var(--shadow);scrollbar-color:var(--scroll-thumb) var(--bg)}
+.automation-suggestions li{padding:7px 8px;border-radius:5px;cursor:pointer;color:var(--ink);}
+.automation-suggestions li:hover,.automation-suggestions [aria-selected=true]{background:var(--raised);color:var(--cyan)}
+.automation-selected{margin:17px 0 5px;align-items:center}
+.automation-selected .hub-icon,.automation-selected h2,.automation-selected p{margin:0}
+.automation-selected .hub-secondary{margin-left:auto}
+.automation-selector progress{max-width:380px}
+.automation-section-menu nav{display:flex;flex-wrap:wrap;gap:7px;padding:9px 0 0;margin:0}
+.automation-section-menu nav a{font-size:.8rem}
+.automation-live-lab{margin-top:10px}
+.automation-content fieldset{border:1px solid var(--control-line);border-radius:8px;margin-bottom:8px;min-width:0}
+.automation-content .hub-lesson-grid{margin-bottom:12px}
+@media(max-width:900px){.automation-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.automation-combobox{grid-column:1/-1}.automation-selected .hub-secondary{margin-left:0}}
+@media(max-width:440px){.automation-controls{grid-template-columns:minmax(0,1fr)}}
