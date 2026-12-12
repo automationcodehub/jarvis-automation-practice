@@ -1,5 +1,7 @@
 import {automationTools,automationCourses,automationLanguages,getAutomationCourse,automationLessonRoute,automationSyllabus,automationMethods} from './automation-catalog.js';
 import {automationExample,explainExample} from './automation-examples.js';
+import {renderStudio} from './studio-view.js';
+import {studioHref} from './studio-lessons.js';
 import {basics,browser} from './foundations.js';
 import {waits} from './stateful.js';
 import {escape,button,field,context,highlightCode,result} from './ui.js';
@@ -31,7 +33,7 @@ const sectionLabels=[
   ['overview','Course Overview'],['syllabus','Complete Syllabus'],['language','Programming Language Fundamentals'],
   ['prerequisites','Prerequisites'],['installation','Installation and Configuration'],['architecture','Tool Architecture'],
   ['concepts','Concepts and Detailed Notes'],['methods','Classes, Interfaces and Methods'],['locators','Locators and Selectors'],
-  ['examples','Coding Examples'],['ui','UI Elements Automation'],['assertions','Assertions and Validations'],
+  ['examples','Coding Examples'],['ui','UI Elements Automation'],['assertions','Assertions and Validations'],['studio','Learning Studio'],
   ['synchronization','Synchronization'],['framework','Framework Development'],['practice','Automation Practice Lab'],
   ['projects','Real-Time Projects'],['ci','CI/CD Integration'],['interview','Interview Questions and Answers'],
   ['assignments','Assignments'],['assessments','Assessments'],['troubleshooting','Troubleshooting'],['notes','Downloadable Notes']
@@ -107,7 +109,7 @@ export function renderAutomation({root,course,params,signal,icon,learning,storag
   toolSelect.value=course.tool.id;languageSelect.value=course.languageId;
   function choose(item) {
     storage.set(toolKey,item.tool.id);storage.set(languageKey,item.languageId);
-    const href=sectionHref(item,active==='practice'?'practice':active);
+    const href=sectionHref(item,active);
     if(location.hash!==href){location.hash=href;return;}
     el('automation-search').value=item.title;
   }
@@ -115,6 +117,7 @@ export function renderAutomation({root,course,params,signal,icon,learning,storag
   bind('automation-language','change',()=>choose(getAutomationCourse(course.tool.id,languageSelect.value)));
   bindSearch(el,signal,course,choose);
   const body=el('automation-section-body');
+  if(active==='studio'){renderStudio(body,{course,params,signal,learning,announce});return;}
   if(active==='practice'){renderPractice(body,course,scenario,signal,learning,announce,el);return;}
   body.innerHTML=content(course,active,topics);
   if(active==='syllabus'||active==='overview')wireSyllabus(body,signal);
@@ -218,6 +221,7 @@ function content(course,active,topics){
     (tool.id==='cypress'?' · <a href="https://docs.cypress.io/app/references/trade-offs" target="_blank" rel="noopener">Cypress trade-offs</a>':'')+'</p>';
   switch(active){
     case 'overview':return p('Practice '+tool.title+' with '+language.title+' against the local Jarvis Automation Practice Lab.')+
+      '<p><a class="primary" href="'+studioHref(course)+'">Open Learning Studio</a></p>'+
       p('Follow the three syllabus levels. Published lessons have working browser exercises, binding-specific code and an assessment. Coming Soon entries are planned topics.')+
       '<h3>Complete syllabus</h3>'+syllabus(course);
     case 'syllabus':return syllabus(course);

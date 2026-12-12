@@ -30,7 +30,7 @@ let search='',category='All';
 const number=i=>String(i+1).padStart(2,'0');
 const moduleLink=(module,i)=>'<a href="#'+module.id+'"><span class="nav-number">'+number(i)+'</span>'+module.title+'</a>';
 nav.innerHTML='<a href="#dashboard"><span class="nav-number">⌂</span>Dashboard</a>'+modules.map(moduleLink).join('');
-byId('hub-navigation').innerHTML='<a href="#dashboard">Dashboard</a><a href="#my-learning">My learning</a><a href="#lab">Automation Practice Lab</a>';
+byId('hub-navigation').innerHTML='<a href="#dashboard">Dashboard</a><a href="#explorer">Technology Explorer</a><a href="#my-learning">My learning</a><a href="#lab">Automation Practice Lab</a>';
 byId('hub-category-navigation').innerHTML=hubCatalog.map(category=>'<a href="'+categoryRoute(category.id)+'">'+escape(category.title)+'</a>').join('');
 function sidebar(closed){
   shell.classList.toggle('collapsed',closed);
@@ -108,6 +108,14 @@ view.addEventListener('click',async event=>{
 byId('hub-search-form').addEventListener('submit',event=>{
   event.preventDefault();
   const query=byId('hub-search').value.trim();
+  const [path,existing]=location.hash.split('?');
+  if(path==='#explorer'){
+    const filters=new URLSearchParams(existing);
+    if(query)filters.set('q',query);else filters.delete('q');
+    const destination='#explorer'+(filters.size?'?'+filters:'');
+    if(location.hash===destination)render(true);else location.hash=destination;
+    return;
+  }
   const destination='#search?'+new URLSearchParams({q:query});
   if(location.hash===destination)render(true);else location.hash=destination;
 });
@@ -127,7 +135,9 @@ function render(focus=false){
     if(link.hash==='#'+(module?.id||path))link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
   }
   for(const link of byId('hub-navigation').querySelectorAll('a')){
-    if(link.hash==='#'+path||(!module&&inLab&&link.hash==='#lab'))link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+    if(link.hash==='#'+path||(!module&&inLab&&link.hash==='#lab'))link.setAttribute('aria-current','page');
+    else if(link.hash==='#explorer'&&routeKind==='explorer')link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
   }
   for(const link of byId('hub-category-navigation').querySelectorAll('a')){
     if(link.hash==='#category/'+categoryId)link.setAttribute('aria-current',path==='category/'+categoryId?'page':'location');else link.removeAttribute('aria-current');

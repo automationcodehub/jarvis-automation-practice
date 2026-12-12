@@ -1,0 +1,106 @@
+{
+  "git": {
+    "path": "./assets/logos/git.svg",
+    "sourceUrl": "https://git-scm.com/images/logos/downloads/Git-Icon-1788C.svg",
+    "brandGuidelinesUrl": "https://git-scm.com/community/logos",
+    "license": "CC BY 3.0 ? Jason Long",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedAt": "2026-12-12"
+  },
+  "html": {
+    "path": "./assets/logos/html.svg",
+    "sourceUrl": "https://www.w3.org/html/logo/downloads/HTML5_Badge.svg",
+    "brandGuidelinesUrl": "https://www.w3.org/html/logo/",
+    "license": "CC BY 3.0 ? W3C",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "verifiedAt": "2026-12-12"
+  },
+  "css": {
+    "path": "./assets/logos/css.svg",
+    "sourceUrl": "https://raw.githubusercontent.com/CSS-Next/logo.css/main/css.svg",
+    "brandGuidelinesUrl": "https://github.com/CSS-Next/logo.css",
+    "license": "CC0 1.0 ? CSS-Next Community Group",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "verifiedAt": "2026-12-12"
+  },
+  "python": {
+    "path": "./assets/logos/python.svg",
+    "sourceUrl": "https://s3.dualstack.us-east-2.amazonaws.com/pythondotorg-assets/media/files/python-logo-only.svg",
+    "brandGuidelinesUrl": "https://www.python.org/community/logos/",
+    "license": "PSF trademark policy ? unmodified nominative reference",
+    "licenseUrl": "https://www.python.org/psf/trademarks/",
+    "verifiedAt": "2026-12-12"
+  },
+  "intellij": {
+    "path": "./assets/logos/intellij.svg",
+    "sourceUrl": "https://resources.jetbrains.com/storage/products/company/brand/logos/IntelliJ_IDEA_icon.svg",
+    "brandGuidelinesUrl": "https://www.jetbrains.com/company/brand/",
+    "license": "JetBrains Brand Guidelines ? limited reference use",
+    "licenseUrl": "https://www.jetbrains.com/company/brand/",
+    "verifiedAt": "2026-12-12"
+  },
+  "pycharm": {
+    "path": "./assets/logos/pycharm.svg",
+    "sourceUrl": "https://resources.jetbrains.com/storage/products/company/brand/logos/PyCharm_icon.svg",
+    "brandGuidelinesUrl": "https://www.jetbrains.com/company/brand/",
+    "license": "JetBrains Brand Guidelines ? limited reference use",
+    "licenseUrl": "https://www.jetbrains.com/company/brand/",
+    "verifiedAt": "2026-12-12"
+  },
+  "webstorm": {
+    "path": "./assets/logos/webstorm.svg",
+    "sourceUrl": "https://resources.jetbrains.com/storage/products/company/brand/logos/WebStorm_icon.svg",
+    "brandGuidelinesUrl": "https://www.jetbrains.com/company/brand/",
+    "license": "JetBrains Brand Guidelines ? limited reference use",
+    "licenseUrl": "https://www.jetbrains.com/company/brand/",
+    "verifiedAt": "2026-12-12"
+  },
+  "rider": {
+    "path": "./assets/logos/rider.svg",
+    "sourceUrl": "https://resources.jetbrains.com/storage/products/company/brand/logos/Rider_icon.svg",
+    "brandGuidelinesUrl": "https://www.jetbrains.com/company/brand/",
+    "license": "JetBrains Brand Guidelines ? limited reference use",
+    "licenseUrl": "https://www.jetbrains.com/company/brand/",
+    "verifiedAt": "2026-12-12"
+  },
+  "goland": {
+    "path": "./assets/logos/goland.svg",
+    "sourceUrl": "https://resources.jetbrains.com/storage/products/company/brand/logos/GoLand_icon.svg",
+    "brandGuidelinesUrl": "https://www.jetbrains.com/company/brand/",
+    "license": "JetBrains Brand Guidelines ? limited reference use",
+    "licenseUrl": "https://www.jetbrains.com/company/brand/",
+    "verifiedAt": "2026-12-12"
+  },
+  "clion": {
+    "path": "./assets/logos/clion.svg",
+    "sourceUrl": "https://resources.jetbrains.com/storage/products/company/brand/logos/CLion_icon.svg",
+    "brandGuidelinesUrl": "https://www.jetbrains.com/company/brand/",
+    "license": "JetBrains Brand Guidelines ? limited reference use",
+    "licenseUrl": "https://www.jetbrains.com/company/brand/",
+    "verifiedAt": "2026-12-12"
+  },
+  "datagrip": {
+    "path": "./assets/logos/datagrip.svg",
+    "sourceUrl": "https://resources.jetbrains.com/storage/products/company/brand/logos/DataGrip_icon.svg",
+    "brandGuidelinesUrl": "https://www.jetbrains.com/company/brand/",
+    "license": "JetBrains Brand Guidelines ? limited reference use",
+    "licenseUrl": "https://www.jetbrains.com/company/brand/",
+    "verifiedAt": "2026-12-12"
+  },
+  "selenium": {
+    "path": "./assets/logos/selenium.svg",
+    "sourceUrl": "https://www.selenium.dev/images/logos/selenium-mark-green.svg",
+    "brandGuidelinesUrl": "https://www.selenium.dev/project/logos/",
+    "license": "Selenium brand guidelines ? course and website references",
+    "licenseUrl": "https://www.selenium.dev/project/logos/",
+    "verifiedAt": "2026-12-12"
+  },
+  "playwright": {
+    "path": "./assets/logos/playwright.svg",
+    "sourceUrl": "https://raw.githubusercontent.com/microsoft/playwright.dev/main/static/img/playwright-logo.svg",
+    "brandGuidelinesUrl": "https://github.com/microsoft/playwright/issues/32888",
+    "license": "Official Playwright logo ? use permitted by project maintainers",
+    "licenseUrl": "https://github.com/microsoft/playwright/issues/32888",
+    "verifiedAt": "2026-12-12"
+  }
+}

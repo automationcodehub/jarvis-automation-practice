@@ -95,6 +95,27 @@ There are 13 selectable courses and syllabuses. The new track publishes 19 bindi
 - `js/automation-catalog.js` defines tools, bindings, defaults, installation references, framework mappings and syllabuses. `js/automation-examples.js` contains binding-specific code. `js/automation-pages.js` renders the selector, course sections and practice scenarios using the existing lab controls.
 - Each course can download a Markdown syllabus with its setup commands and published examples. The examples run in a separate tool project against the local Jarvis preview. The GitHub Pages site itself has no automation runner.
 
+## Automation Learning Studio
+
+Open **Software Testing ? Automation Testing ? Learning Studio** and select Selenium with Java, Playwright with TypeScript, or Cypress with JavaScript. Each binding has 16 published lessons, for 48 studio lesson pages and 48 tool-specific examples. The lessons group related controls and workflows so a walkthrough can verify behavior end to end. The other ten bindings retain their original published material and show **Coming Soon** in the studio.
+
+- `#testing/automation/tool/selenium/java?section=studio` opens the syllabus. Append `&topic=text-fields&tab=practice` for a specific lesson tab. The eleven lesson tabs support keyboard navigation, and each tab URL can be shared.
+- `js/studio-lessons.js` defines the shared lesson cases and interaction intent. `js/studio-guidance.js` contains the lesson rationales, interview answers, and memory cues. `js/studio-code.js` renders tool-specific scripts and their explanations. `js/studio-view.js` renders tabs, assessment, notes, bookmarks, and the original exercise widgets.
+- The studio reuses the original lab controls, fixtures and test IDs. A supplemental textarea, a paired scroll exercise and a permanently disabled sample expand selected topics. Reset clears the current exercise. The studio saves lesson completion independently by course in the existing learning store.
+- Run external examples against `node tools/preview.mjs` on port 8000. Set up the selected runner in a separate project. The file lesson uses a local `sample.txt` containing `Jarvis`. Cypress checks tab navigation intent and the local download asset. Its drag example uses the provided keyboard-accessible move control. The Selenium download example checks the link contract.
+- All 16 Selenium Java examples passed in JUnit with Selenium 4.53.0 and headless Chrome. The 16 Playwright TypeScript and 16 Cypress JavaScript examples passed syntax checks. Those two external runners were outside the execution pass. A separate headless Chrome browser suite checked all 48 practice pages in both themes at 360, 768, and 1440 px and regression-tested the original 11 labs.
+
+## Technology Explorer
+
+Open **Technology Explorer** from the dashboard or sidebar. The cross-category directory includes **213 unique technologies across 27 discovery categories**. It reuses **84 existing learning routes** and supplies **129 new structured course overviews**. Six directory entries currently link to published Jarvis lessons. The other 207 are labeled **Coming Soon** and cannot earn completion credit.
+
+- `#explorer` opens the directory. Use `#explorer?q=postgres` for shareable search. Category, tags, sorting, status, classification, view and grouping are encoded in the fragment. The directory search and main header query stay synchronized.
+- `#explorer/tool/<id>` is reserved for entries without an existing Jarvis destination. Reused courses stay on their existing routes, with official resources, bookmark controls and overview notes attached to the course.
+- `js/explorer-data.js` defines canonical IDs and primary sources. `js/explorer-registry.js` adds cross-category tags, aliases, evidence and links to existing courses. `js/explorer-view.js` renders the directory and resource panels. Tool bookmarks use `jarvis-explorer-bookmarks-v1`. Earlier storage keys continue to hold existing learning and theme data.
+- Thirteen locally stored official marks have provenance in [data/logo-sources.json](data/logo-sources.json) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The other 200 entries use text labels. Asset permissions are evaluated separately from software license or service pricing.
+- [data/explorer-link-audit.json](data/explorer-link-audit.json) records 2026-12-12 HTTPS reachability checks. 198 official website URLs and 205 documentation URLs responded successfully after redirects. Blocked, unavailable and rate-limited URLs are labeled for review. Reachability alone does not establish current maintenance. [data/explorer-release-audit.json](data/explorer-release-audit.json) records published releases from 50 upstream repositories. Lifecycle labels also cite primary evidence, including the TestMu AI rename and the announced Extent Reports sunset.
+- The [Stack Overflow Developer Survey 2026](https://survey.stackoverflow.co/2026/technology) informs the discovery context. Recommended order follows a learning sequence. Recently added uses the actual registry addition date. Same-day entries are sorted by name.
+
 ## Routes and architecture
 
 - `#dashboard` opens the learning hub. `#category/testing` opens Software Testing. `#lab` and `#learn/testing/automation-practice-lab` open the original lab library. Existing module routes in the table above are still supported.

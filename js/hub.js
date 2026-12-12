@@ -5,6 +5,9 @@ import {escape,button,field,result,select,highlightCode} from './ui.js';
 import {testingModules,testingSearch,resolveTesting} from './testing-catalog.js';
 import {renderTestingPage} from './testing-pages.js';
 import {automationIndex,automationPublished,resolveAutomation,renderAutomation} from './automation-pages.js';
+import {studioIndex} from './studio-view.js';
+import {explorerSearchItems} from './explorer-registry.js';
+import {createExplorer} from './explorer-view.js';
 
 const icons = {
   code:'M8 6 2 12l6 6m8-12 6 6-6 6M14 4l-4 16',
@@ -42,11 +45,12 @@ for (const module of modules) items.push({
   type:'Practice module',title:module.title,description:module.description,href:'#'+module.id,
   keywords:[module.concept,module.how,module.use,module.assignment,...module.positive,...module.negative].join(' ')
 });
-items.push(...testingSearch,...automationIndex);
+items.push(...testingSearch,...automationIndex,...studioIndex,...explorerSearchItems);
 const byHref=new Map(items.map(item=>[item.href,item]));
 const readyTopics=new Set(hubCatalog.flatMap(category=>category.technologies.flatMap(tech=>
   (courses[category.id+'/'+tech.id]?.topics ?? []).filter(topic=>!topic.status).map(topic=>learnRoute(category.id,tech.id,topic.id)))));
 for (const href of automationPublished) readyTopics.add(href);
+for (const item of studioIndex) readyTopics.add(item.href);
 for (const module of testingModules) {
   for (const course of module.courses) for (const topic of course.published) readyTopics.add(topic.storage);
 }
@@ -65,6 +69,10 @@ export function createHub({root,storage,announce,labCompleted}) {
   const bookmarks=new Set(saved.bookmarks);
   const completed=new Set(saved.completed);
   let recent=saved.recent;
+  const explorer=createExplorer({root,storage,announce,progressFor(item){
+    const linked=[...readyTopics].filter(route=>route.startsWith(item.href+'/')||route.startsWith(item.href+'?'));
+    return {total:linked.length,done:linked.filter(route=>completed.has(route)).length};
+  }});
 
   function readState() {
     let data;
@@ -85,7 +93,7 @@ export function createHub({root,storage,announce,labCompleted}) {
   };
 
   function dashboard() {
-    root.innerHTML='<section class="hub-hero"><div class="hero-copy"><div class="eyebrow">JARVIS TECHNOLOGY</div><h1>IT Learning &amp;<br><span>Practice Hub</span></h1><p>Explore technology learning paths and build practical skills in the Automation Practice Lab.</p><div class="row"><a class="primary" href="#lab">Open Automation Practice Lab</a><a class="hub-secondary" href="#my-learning">My learning</a></div></div><div class="radar" aria-hidden="true"><i></i></div></section>'+
+    root.innerHTML='<section class="hub-hero"><div class="hero-copy"><div class="eyebrow">JARVIS TECHNOLOGY</div><h1>IT Learning &amp;<br><span>Practice Hub</span></h1><p>Explore technology learning paths and build practical skills in the Automation Practice Lab.</p><div class="row"><a class="primary" href="#lab">Open Automation Practice Lab</a><a class="hub-secondary" href="#explorer" data-testid="dashboard-explorer">Technology Explorer</a><a class="hub-secondary" href="#my-learning">My learning</a></div></div><div class="radar" aria-hidden="true"><i></i></div></section>'+
       '<section class="hub-stats" aria-label="Hub overview"><div class="hub-stat"><strong>'+hubCatalog.length+'</strong><small>Learning categories</small></div><div class="hub-stat"><strong>'+modules.length+'</strong><small>Automation modules</small></div><div class="hub-stat"><strong>'+completed.size+' / '+readyTopics.size+'</strong><small>Published topics completed</small><progress value="'+completed.size+'" max="'+readyTopics.size+'" aria-label="Learning progress"></progress></div></section>'+
       '<section aria-labelledby="hub-categories-title"><div class="section-head"><h2 id="hub-categories-title">Explore categories</h2></div><div class="hub-category-grid">'+hubCatalog.map(category=>'<a class="hub-card hub-category-card" data-testid="category-card-'+category.id+'" href="'+categoryRoute(category.id)+'">'+icon(category.icon)+'<h3>'+escape(category.title)+'</h3><p>'+escape(category.description)+'</p><small>'+category.technologies.length+' catalog entries <span aria-hidden="true">↗</span></small></a>').join('')+'</div></section>'+
       '<div class="hub-dashboard-bottom">'+section('Recently viewed topics',listLinks(recent.slice(0,4)))+'<div id="legacy-lab-preview"></div></div>';
@@ -197,22 +205,28 @@ export function createHub({root,storage,announce,labCompleted}) {
 
   function searchPage(query) {
     const words=query.toLowerCase().trim().split(/\s+/).filter(Boolean);
-    const found=words.length?items.filter(item=>words.every(word=>[item.title,item.description,item.keywords].join(' ').toLowerCase().includes(word))):[];
+    const matches=words.length?items.filter(item=>words.every(word=>[item.title,item.description,item.keywords].join(' ').toLowerCase().includes(word))):[];
+    const found=[...new Map(matches.reverse().map(item=>[item.href,item])).values()].reverse();
     root.innerHTML=crumbs([['Search']])+headings('Search the hub',query?'Results for “'+query+'”':'Search for a category, technology, topic or practice module.')+
-      '<p role="status">'+(words.length?found.length+' matching '+(found.length===1?'result':'results'):'Enter a search term in the header.')+'</p><div class="card-grid" data-testid="hub-search-results">'+found.map(item=>linkCard(item)).join('')+'</div>';
+      '<p role="status">'+(words.length?found.length+' matching '+(found.length===1?'result':'results'):'Enter a search term in the header.')+'</p>'+
+      '<p><a href="#explorer'+(query?'?'+escape(new URLSearchParams({q:query}).toString()):'')+'">Refine in Technology Explorer</a></p><div class="card-grid" data-testid="hub-search-results">'+found.map(item=>linkCard(item)).join('')+'</div>';
   }
 
   function render(route,signal) {
     const [path,parameters='']=route.split('?');
     const [kind,cid,tid,topicId,...extra]=path.split('/');
+    const params=new URLSearchParams(parameters);
+    if(explorer.render(path,params,signal))return true;
     const automation=resolveAutomation(path,storage);
     if(automation){
-      renderAutomation({root,course:automation,params:new URLSearchParams(parameters),signal,icon,learning,storage,announce});
+      renderAutomation({root,course:automation,params,signal,icon,learning,storage,announce});
+      explorer.decorateExisting(path,params,signal);
       return true;
     }
     const testing=resolveTesting(path);
     if(testing){
-      renderTestingPage({root,route:testing,params:new URLSearchParams(parameters),signal,icon,learning,announce,labCompleted});
+      renderTestingPage({root,route:testing,params,signal,icon,learning,announce,labCompleted});
+      explorer.decorateExisting(path,params,signal);
       return true;
     }
     if(path==='search'){
@@ -230,7 +244,10 @@ export function createHub({root,storage,announce,labCompleted}) {
     const topic=course?.topics.find(item=>item.id===topicId);
     if(category&&kind==='category'&&!tid){categoryPage(category);return true;}
     if(tech&&kind==='learn'&&!extra.length&&(!topicId||topic)){
-      if(topic)topicPage(category,tech,course,topic,signal);else technologyPage(category,tech,course,signal);
+      if(topic)topicPage(category,tech,course,topic,signal);else{
+        technologyPage(category,tech,course,signal);
+        explorer.decorateExisting(path,params,signal);
+      }
       return true;
     }
     return false;

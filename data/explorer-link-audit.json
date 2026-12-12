@@ -1,0 +1,2136 @@
+{
+  "date": "2026-12-12",
+  "method": "HTTPS GET with redirects. HTTP success verifies reachability only.",
+  "records": {
+    "intellij": {
+      "website": {
+        "status": 200,
+        "final": "https://www.jetbrains.com/idea/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://www.jetbrains.com/help/idea/getting-started.html"
+      }
+    },
+    "eclipse": {
+      "website": {
+        "status": 200,
+        "final": "https://www.eclipse.org/topics/ide/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://help.eclipse.org/latest/index.jsp"
+      }
+    },
+    "vs-code": {
+      "website": {
+        "status": 200,
+        "final": "https://code.visualstudio.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://code.visualstudio.com/docs"
+      }
+    },
+    "visual-studio": {
+      "website": {
+        "status": 200,
+        "final": "https://visualstudio.microsoft.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://learn.microsoft.com/en-us/visualstudio/?view=visualstudio"
+      }
+    },
+    "pycharm": {
+      "website": {
+        "status": 200,
+        "final": "https://www.jetbrains.com/pycharm/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://www.jetbrains.com/help/pycharm/getting-started.html"
+      }
+    },
+    "webstorm": {
+      "website": {
+        "status": 200,
+        "final": "https://www.jetbrains.com/webstorm/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://www.jetbrains.com/help/webstorm/meet-webstorm.html"
+      }
+    },
+    "rider": {
+      "website": {
+        "status": 200,
+        "final": "https://www.jetbrains.com/rider/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://www.jetbrains.com/help/rider/Introduction.html"
+      }
+    },
+    "goland": {
+      "website": {
+        "status": 200,
+        "final": "https://www.jetbrains.com/go/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://www.jetbrains.com/help/go/getting-started.html"
+      }
+    },
+    "clion": {
+      "website": {
+        "status": 200,
+        "final": "https://www.jetbrains.com/clion/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://www.jetbrains.com/help/clion/getting-started.html"
+      }
+    },
+    "netbeans": {
+      "website": {
+        "status": 200,
+        "final": "https://netbeans.apache.org/front/main/index.html"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://netbeans.apache.org/tutorial/main/kb/"
+      }
+    },
+    "android-studio": {
+      "website": {
+        "status": 200,
+        "final": "https://developer.android.com/studio"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://developer.android.com/studio/intro"
+      }
+    },
+    "xcode": {
+      "website": {
+        "status": 200,
+        "final": "https://developer.apple.com/xcode/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://developer.apple.com/documentation/xcode"
+      }
+    },
+    "cursor": {
+      "website": {
+        "status": 200,
+        "final": "https://cursor.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.grok.com/build"
+      }
+    },
+    "windsurf": {
+      "website": {
+        "status": 200,
+        "final": "https://devin.ai/desktop"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.devin.ai/desktop/getting-started"
+      }
+    },
+    "zed": {
+      "website": {
+        "status": 200,
+        "final": "https://zed.dev/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://zed.dev/docs/"
+      }
+    },
+    "neovim": {
+      "website": {
+        "status": 200,
+        "final": "https://neovim.io/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://neovim.io/doc/user/"
+      }
+    },
+    "sublime-text": {
+      "website": {
+        "status": 200,
+        "final": "https://www.sublimetext.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://www.sublimetext.com/docs/"
+      }
+    },
+    "jupyterlab": {
+      "website": {
+        "status": 200,
+        "final": "https://jupyterlab.readthedocs.io/en/stable/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://jupyterlab.readthedocs.io/en/stable/"
+      }
+    },
+    "codespaces": {
+      "website": {
+        "status": 200,
+        "final": "https://github.com/features/codespaces"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.github.com/en/codespaces"
+      }
+    },
+    "java": {
+      "website": {
+        "status": 200,
+        "final": "https://www.java.com/en/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://dev.java/learn/"
+      }
+    },
+    "python": {
+      "website": {
+        "status": 200,
+        "final": "https://www.python.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.python.org/3/"
+      }
+    },
+    "javascript": {
+      "website": {
+        "status": 200,
+        "final": "https://ecma-international.org/publications-and-standards/standards/ecma-262/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+      }
+    },
+    "typescript": {
+      "website": {
+        "status": 200,
+        "final": "https://www.typescriptlang.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://www.typescriptlang.org/docs/"
+      }
+    },
+    "c": {
+      "website": {
+        "status": 200,
+        "final": "https://www.open-std.org/jtc1/sc22/wg14/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://www.open-std.org/jtc1/sc22/wg14/"
+      }
+    },
+    "cpp": {
+      "website": {
+        "status": 200,
+        "final": "https://isocpp.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://isocpp.org/get-started"
+      }
+    },
+    "csharp": {
+      "website": {
+        "status": 200,
+        "final": "https://dotnet.microsoft.com/en-us/languages/csharp"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://learn.microsoft.com/en-us/dotnet/csharp/"
+      }
+    },
+    "kotlin": {
+      "website": {
+        "status": 200,
+        "final": "https://kotlinlang.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://kotlinlang.org/docs/home.html"
+      }
+    },
+    "go": {
+      "website": {
+        "status": 200,
+        "final": "https://go.dev/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://go.dev/doc/"
+      }
+    },
+    "rust": {
+      "website": {
+        "status": 200,
+        "final": "https://rust-lang.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://doc.rust-lang.org/book/"
+      }
+    },
+    "ruby": {
+      "website": {
+        "status": 200,
+        "final": "https://www.ruby-lang.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://www.ruby-lang.org/en/documentation/"
+      }
+    },
+    "php": {
+      "website": {
+        "status": 200,
+        "final": "https://www.php.net/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://www.php.net/manual/en/"
+      }
+    },
+    "swift": {
+      "website": {
+        "status": 200,
+        "final": "https://www.swift.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://www.swift.org/documentation/"
+      }
+    },
+    "dart": {
+      "website": {
+        "status": 200,
+        "final": "https://dart.dev/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://dart.dev/docs"
+      }
+    },
+    "sql": {
+      "website": {
+        "status": 403,
+        "final": "https://www.iso.org/standard/76583.html"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://www.postgresql.org/docs/current/tutorial-sql.html"
+      }
+    },
+    "html": {
+      "website": {
+        "status": 200,
+        "final": "https://html.spec.whatwg.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://developer.mozilla.org/en-US/docs/Web/HTML"
+      }
+    },
+    "css": {
+      "website": {
+        "status": 200,
+        "final": "https://www.w3.org/Style/CSS/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+      }
+    },
+    "react": {
+      "website": {
+        "status": 200,
+        "final": "https://react.dev/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://react.dev/learn"
+      }
+    },
+    "angular": {
+      "website": {
+        "status": 200,
+        "final": "https://angular.dev/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://angular.dev/overview"
+      }
+    },
+    "vue": {
+      "website": {
+        "status": 200,
+        "final": "https://vuejs.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://vuejs.org/guide/introduction.html"
+      }
+    },
+    "nextjs": {
+      "website": {
+        "status": 200,
+        "final": "https://nextjs.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://nextjs.org/docs"
+      }
+    },
+    "node": {
+      "website": {
+        "status": 200,
+        "final": "https://nodejs.org/en"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://nodejs.org/learn"
+      }
+    },
+    "express": {
+      "website": {
+        "status": 200,
+        "final": "https://expressjs.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://expressjs.com/en/guide/routing/"
+      }
+    },
+    "spring-boot": {
+      "website": {
+        "status": 200,
+        "final": "https://spring.io/projects/spring-boot/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.spring.io/spring-boot/index.html"
+      }
+    },
+    "dotnet": {
+      "website": {
+        "status": 200,
+        "final": "https://dotnet.microsoft.com/en-us/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://learn.microsoft.com/en-us/dotnet/"
+      }
+    },
+    "django": {
+      "website": {
+        "status": 200,
+        "final": "https://www.djangoproject.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.djangoproject.com/en/6.1/"
+      }
+    },
+    "fastapi": {
+      "website": {
+        "status": 200,
+        "final": "https://fastapi.tiangolo.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://fastapi.tiangolo.com/tutorial/"
+      }
+    },
+    "chatgpt": {
+      "website": {
+        "status": 200,
+        "final": "https://chatgpt.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://help.openai.com/en/collections/3742473-chatgpt"
+      }
+    },
+    "codex": {
+      "website": {
+        "status": 200,
+        "final": "https://openai.com/codex/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://learn.chatgpt.com/docs"
+      }
+    },
+    "claude-code": {
+      "website": {
+        "status": 200,
+        "final": "https://claude.com/product/claude-code"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://code.claude.com/docs/en/overview"
+      }
+    },
+    "copilot": {
+      "website": {
+        "status": 200,
+        "final": "https://github.com/features/copilot"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.github.com/en/copilot"
+      }
+    },
+    "gemini": {
+      "website": {
+        "status": 200,
+        "final": "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://developers.google.com/gemini-code-assist/docs/overview"
+      }
+    },
+    "antigravity": {
+      "website": {
+        "status": 200,
+        "final": "https://antigravity.google/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://antigravity.google/docs/overview/"
+      }
+    },
+    "cline": {
+      "website": {
+        "status": 200,
+        "final": "https://cline.bot/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.cline.bot/cline-overview"
+      }
+    },
+    "opencode": {
+      "website": {
+        "status": 200,
+        "final": "https://opencode.ai/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://opencode.ai/docs/"
+      }
+    },
+    "junie": {
+      "website": {
+        "status": 200,
+        "final": "https://junie.jetbrains.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://junie.jetbrains.com/docs/"
+      }
+    },
+    "amazon-q": {
+      "website": {
+        "status": 200,
+        "final": "https://aws.amazon.com/q/developer/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html"
+      }
+    },
+    "replit-agent": {
+      "website": {
+        "status": 200,
+        "final": "https://replit.com/products/agent"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.replit.com/features/agent/overview"
+      }
+    },
+    "selenium": {
+      "website": {
+        "status": 200,
+        "final": "https://www.selenium.dev/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://www.selenium.dev/documentation/"
+      }
+    },
+    "playwright": {
+      "website": {
+        "status": 200,
+        "final": "https://playwright.dev/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://playwright.dev/docs/intro"
+      }
+    },
+    "cypress": {
+      "website": {
+        "status": 200,
+        "final": "https://www.cypress.io/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.cypress.io/"
+      }
+    },
+    "appium": {
+      "website": {
+        "status": 200,
+        "final": "https://appium.io/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://appium.io/docs/en/latest/"
+      }
+    },
+    "webdriverio": {
+      "website": {
+        "status": 200,
+        "final": "https://webdriver.io/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://webdriver.io/docs/gettingstarted"
+      }
+    },
+    "robot-framework": {
+      "website": {
+        "status": 200,
+        "final": "https://robotframework.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://robotframework.org/robotframework/"
+      }
+    },
+    "puppeteer": {
+      "website": {
+        "status": 200,
+        "final": "https://pptr.dev/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://pptr.dev/guides/what-is-puppeteer"
+      }
+    },
+    "katalon": {
+      "website": {
+        "status": 200,
+        "final": "https://katalon.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.katalon.com/"
+      }
+    },
+    "browserstack": {
+      "website": {
+        "status": 200,
+        "final": "https://www.browserstack.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://www.browserstack.com/docs/"
+      }
+    },
+    "sauce-labs": {
+      "website": {
+        "status": 200,
+        "final": "https://saucelabs.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.saucelabs.com/"
+      }
+    },
+    "testmu": {
+      "website": {
+        "status": 200,
+        "final": "https://www.testmuai.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://www.testmuai.com/support/docs/"
+      }
+    },
+    "testng": {
+      "website": {
+        "status": 200,
+        "final": "https://testng.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://testng.org/documentation.html"
+      }
+    },
+    "junit": {
+      "website": {
+        "status": 200,
+        "final": "https://junit.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.junit.org/6.1.3/overview.html"
+      }
+    },
+    "cucumber": {
+      "website": {
+        "status": 200,
+        "final": "https://cucumber.io/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://cucumber.io/docs/cucumber/"
+      }
+    },
+    "pytest": {
+      "website": {
+        "status": 200,
+        "final": "https://docs.pytest.org/en/stable/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.pytest.org/en/stable/"
+      }
+    },
+    "nunit": {
+      "website": {
+        "status": 200,
+        "final": "https://nunit.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.nunit.org/"
+      }
+    },
+    "mstest": {
+      "website": {
+        "status": 200,
+        "final": "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-mstest-intro"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-mstest-intro"
+      }
+    },
+    "xunit": {
+      "website": {
+        "status": 200,
+        "final": "https://xunit.net/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://xunit.net/docs/getting-started/v3/getting-started"
+      }
+    },
+    "mocha": {
+      "website": {
+        "status": 200,
+        "final": "https://mochajs.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://mochajs.org/running/cli/"
+      }
+    },
+    "chai": {
+      "website": {
+        "status": 200,
+        "final": "https://www.chaijs.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://www.chaijs.com/guide/"
+      }
+    },
+    "jest": {
+      "website": {
+        "status": 200,
+        "final": "https://jestjs.io/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://jestjs.io/docs/getting-started"
+      }
+    },
+    "vitest": {
+      "website": {
+        "status": 200,
+        "final": "https://vitest.dev/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://vitest.dev/guide/"
+      }
+    },
+    "jira": {
+      "website": {
+        "status": 200,
+        "final": "https://www.atlassian.com/software/jira"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://support.atlassian.com/jira-software-cloud/"
+      }
+    },
+    "testrail": {
+      "website": {
+        "status": 200,
+        "final": "https://www.testrail.com/"
+      },
+      "docs": {
+        "status": 403,
+        "final": "https://support.testrail.com/hc/en-us"
+      }
+    },
+    "zephyr": {
+      "website": {
+        "status": 200,
+        "final": "https://smartbear.com/product/zephyr/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://support.smartbear.com/zephyr/docs/cloud/"
+      }
+    },
+    "xray": {
+      "website": {
+        "status": 200,
+        "final": "https://www.getxray.app/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.getxray.app/"
+      }
+    },
+    "qtest": {
+      "website": {
+        "status": 200,
+        "final": "https://www.tricentis.com/products/unified-test-management-qtest"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.tricentis.com/secure/0/alert?type=PageNotFound"
+      }
+    },
+    "azure-test-plans": {
+      "website": {
+        "status": 503,
+        "final": "https://azure.microsoft.com/en-us/products/devops/test-plans"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://learn.microsoft.com/en-us/azure/devops/test/overview?view=azure-devops"
+      }
+    },
+    "postman": {
+      "website": {
+        "status": 200,
+        "final": "https://www.postman.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://learning.postman.com/"
+      }
+    },
+    "rest-assured": {
+      "website": {
+        "status": 200,
+        "final": "https://rest-assured.io/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://github.com/rest-assured/rest-assured/wiki/Usage"
+      }
+    },
+    "soapui": {
+      "website": {
+        "status": 200,
+        "final": "https://www.soapui.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://www.soapui.org/docs/getting-started/"
+      }
+    },
+    "swagger": {
+      "website": {
+        "status": 200,
+        "final": "https://swagger.io/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://swagger.io/docs/"
+      }
+    },
+    "bruno": {
+      "website": {
+        "status": 200,
+        "final": "https://www.usebruno.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.usebruno.com/"
+      }
+    },
+    "insomnia": {
+      "website": {
+        "status": 200,
+        "final": "https://insomnia.rest/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://developer.konghq.com/insomnia/"
+      }
+    },
+    "karate": {
+      "website": {
+        "status": 200,
+        "final": "https://karatelabs.io/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.karatelabs.io/"
+      }
+    },
+    "wiremock": {
+      "website": {
+        "status": 200,
+        "final": "https://www.wiremock.io/?utm_source=wiremock.org&utm_medium=referral&utm_campaign=hp-redirect"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://wiremock.org/docs/"
+      }
+    },
+    "jmeter": {
+      "website": {
+        "status": 200,
+        "final": "https://jmeter.apache.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://jmeter.apache.org/usermanual/"
+      }
+    },
+    "k6": {
+      "website": {
+        "status": 200,
+        "final": "https://k6.io/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://grafana.com/docs/k6/latest/"
+      }
+    },
+    "gatling": {
+      "website": {
+        "status": 200,
+        "final": "https://gatling.io/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.gatling.io/"
+      }
+    },
+    "loadrunner": {
+      "website": {
+        "status": 444,
+        "final": "https://www.opentext.com/products/professional-performance-engineering"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://admhelp.microfocus.com/lr/"
+      }
+    },
+    "locust": {
+      "website": {
+        "status": 200,
+        "final": "https://locust.io/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.locust.io/en/stable/"
+      }
+    },
+    "zap": {
+      "website": {
+        "status": 200,
+        "final": "https://www.zaproxy.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://www.zaproxy.org/docs/"
+      }
+    },
+    "burp": {
+      "website": {
+        "status": 200,
+        "final": "https://portswigger.net/burp"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://portswigger.net/burp/documentation"
+      }
+    },
+    "sonarqube": {
+      "website": {
+        "status": 200,
+        "final": "https://www.sonarsource.com/products/sonarqube/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.sonarsource.com/sonarqube-server"
+      }
+    },
+    "snyk": {
+      "website": {
+        "status": 200,
+        "final": "https://snyk.io/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.snyk.io/"
+      }
+    },
+    "trivy": {
+      "website": {
+        "status": 200,
+        "final": "https://trivy.dev/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://trivy.dev/docs/latest/getting-started/installation/"
+      }
+    },
+    "git": {
+      "website": {
+        "status": 200,
+        "final": "https://git-scm.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://git-scm.com/docs"
+      }
+    },
+    "github": {
+      "website": {
+        "status": 200,
+        "final": "https://github.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.github.com/en"
+      }
+    },
+    "gitlab": {
+      "website": {
+        "status": 200,
+        "final": "https://about.gitlab.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.gitlab.com/"
+      }
+    },
+    "bitbucket": {
+      "website": {
+        "status": 200,
+        "final": "https://bitbucket.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://support.atlassian.com/bitbucket-cloud/"
+      }
+    },
+    "azure-repos": {
+      "website": {
+        "status": 200,
+        "final": "https://azure.microsoft.com/en-us/products/devops/repos"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://learn.microsoft.com/en-us/azure/devops/repos/?view=azure-devops"
+      }
+    },
+    "jenkins": {
+      "website": {
+        "status": 200,
+        "final": "https://www.jenkins.io/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://www.jenkins.io/doc/"
+      }
+    },
+    "github-actions": {
+      "website": {
+        "status": 200,
+        "final": "https://github.com/features/actions"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.github.com/en/actions"
+      }
+    },
+    "gitlab-ci": {
+      "website": {
+        "status": 200,
+        "final": "https://about.gitlab.com/solutions/continuous-integration/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.gitlab.com/ci/"
+      }
+    },
+    "azure-pipelines": {
+      "website": {
+        "status": 200,
+        "final": "https://azure.microsoft.com/en-us/products/devops/pipelines"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://learn.microsoft.com/en-us/azure/devops/pipelines/?view=azure-devops"
+      }
+    },
+    "circleci": {
+      "website": {
+        "status": 200,
+        "final": "https://circleci.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://circleci.com/docs/"
+      }
+    },
+    "argocd": {
+      "website": {
+        "status": 200,
+        "final": "https://argo-cd.readthedocs.io/en/stable/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://argo-cd.readthedocs.io/en/stable/"
+      }
+    },
+    "tekton": {
+      "website": {
+        "status": 200,
+        "final": "https://tekton.dev/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://tekton.dev/docs/"
+      }
+    },
+    "maven": {
+      "website": {
+        "status": 200,
+        "final": "https://maven.apache.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://maven.apache.org/guides/"
+      }
+    },
+    "gradle": {
+      "website": {
+        "status": 200,
+        "final": "https://gradle.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.gradle.org/current/userguide/userguide.html"
+      }
+    },
+    "npm": {
+      "website": {
+        "status": 403,
+        "final": "https://www.npmjs.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.npmjs.com/"
+      }
+    },
+    "pnpm": {
+      "website": {
+        "status": 200,
+        "final": "https://pnpm.io/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://pnpm.io/installation"
+      }
+    },
+    "yarn": {
+      "website": {
+        "status": 200,
+        "final": "https://yarnpkg.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://yarnpkg.com/getting-started"
+      }
+    },
+    "pip": {
+      "website": {
+        "status": 200,
+        "final": "https://pip.pypa.io/en/stable/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://pip.pypa.io/en/stable/"
+      }
+    },
+    "uv": {
+      "website": {
+        "status": 200,
+        "final": "https://docs.astral.sh/uv/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.astral.sh/uv/"
+      }
+    },
+    "nuget": {
+      "website": {
+        "status": 200,
+        "final": "https://www.nuget.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://learn.microsoft.com/en-us/nuget/"
+      }
+    },
+    "vite": {
+      "website": {
+        "status": 200,
+        "final": "https://vite.dev/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://vite.dev/guide/"
+      }
+    },
+    "aws": {
+      "website": {
+        "status": 200,
+        "final": "https://aws.amazon.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.aws.amazon.com/"
+      }
+    },
+    "azure": {
+      "website": {
+        "status": 200,
+        "final": "https://azure.microsoft.com/en-us"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://learn.microsoft.com/en-us/azure/"
+      }
+    },
+    "gcp": {
+      "website": {
+        "status": 200,
+        "final": "https://cloud.google.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.cloud.google.com/"
+      }
+    },
+    "oracle-cloud": {
+      "website": {
+        "status": 403,
+        "final": "https://www.oracle.com/cloud/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.oracle.com/en-us/iaas/Content/home.htm"
+      }
+    },
+    "cloudflare": {
+      "website": {
+        "status": 200,
+        "final": "https://www.cloudflare.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://developers.cloudflare.com/"
+      }
+    },
+    "docker": {
+      "website": {
+        "status": 200,
+        "final": "https://www.docker.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.docker.com/"
+      }
+    },
+    "kubernetes": {
+      "website": {
+        "status": 200,
+        "final": "https://kubernetes.io/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://kubernetes.io/docs/home/"
+      }
+    },
+    "podman": {
+      "website": {
+        "status": 200,
+        "final": "https://podman.io/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.podman.io/en/latest/"
+      }
+    },
+    "helm": {
+      "website": {
+        "status": 200,
+        "final": "https://helm.sh/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://helm.sh/docs/"
+      }
+    },
+    "openshift": {
+      "website": {
+        "status": 200,
+        "final": "https://www.redhat.com/en/technologies/cloud-computing/openshift"
+      },
+      "docs": {
+        "status": 403,
+        "final": "https://docs.redhat.com/en/documentation/openshift_container_platform/"
+      }
+    },
+    "terraform": {
+      "website": {
+        "status": 429,
+        "final": "https://www.hashicorp.com/en/products/terraform"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://developer.hashicorp.com/terraform/docs"
+      }
+    },
+    "opentofu": {
+      "website": {
+        "status": 200,
+        "final": "https://opentofu.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://opentofu.org/docs/"
+      }
+    },
+    "ansible": {
+      "website": {
+        "status": 200,
+        "final": "https://www.redhat.com/en/ansible-collaborative?intcmp=7015Y000003t7aWQAQ"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.ansible.com/"
+      }
+    },
+    "pulumi": {
+      "website": {
+        "status": 200,
+        "final": "https://www.pulumi.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://www.pulumi.com/docs/"
+      }
+    },
+    "vagrant": {
+      "website": {
+        "status": 200,
+        "final": "https://developer.hashicorp.com/vagrant"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://developer.hashicorp.com/vagrant/docs"
+      }
+    },
+    "mysql": {
+      "website": {
+        "status": 403,
+        "final": "https://www.mysql.com/"
+      },
+      "docs": {
+        "status": 403,
+        "final": "https://dev.mysql.com/doc/"
+      }
+    },
+    "postgresql": {
+      "website": {
+        "status": 200,
+        "final": "https://www.postgresql.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://www.postgresql.org/docs/"
+      }
+    },
+    "oracle": {
+      "website": {
+        "status": 200,
+        "final": "https://www.oracle.com/database/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.oracle.com/en/database/"
+      }
+    },
+    "sql-server": {
+      "website": {
+        "status": 200,
+        "final": "https://www.microsoft.com/en-us/sql-server"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://learn.microsoft.com/en-us/sql/sql-server/?view=sql-server-ver17"
+      }
+    },
+    "mongodb": {
+      "website": {
+        "status": 200,
+        "final": "https://www.mongodb.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://www.mongodb.com/docs/"
+      }
+    },
+    "sqlite": {
+      "website": {
+        "status": 200,
+        "final": "https://sqlite.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://sqlite.org/docs.html"
+      }
+    },
+    "redis": {
+      "website": {
+        "status": 200,
+        "final": "https://redis.io/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://redis.io/docs/latest/"
+      }
+    },
+    "cassandra": {
+      "website": {
+        "status": 200,
+        "final": "https://cassandra.apache.org/_/index.html"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://cassandra.apache.org/doc/latest/"
+      }
+    },
+    "mysql-workbench": {
+      "website": {
+        "status": 403,
+        "final": "https://www.mysql.com/products/workbench/"
+      },
+      "docs": {
+        "status": 403,
+        "final": "https://dev.mysql.com/doc/workbench/en/"
+      }
+    },
+    "dbeaver": {
+      "website": {
+        "status": 200,
+        "final": "https://dbeaver.io/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://dbeaver.com/docs/dbeaver/"
+      }
+    },
+    "pgadmin": {
+      "website": {
+        "status": 200,
+        "final": "https://www.pgadmin.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://www.pgadmin.org/docs/"
+      }
+    },
+    "datagrip": {
+      "website": {
+        "status": 200,
+        "final": "https://www.jetbrains.com/datagrip/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://www.jetbrains.com/help/datagrip/getting-started.html"
+      }
+    },
+    "ssms": {
+      "website": {
+        "status": 200,
+        "final": "https://learn.microsoft.com/en-us/ssms/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://learn.microsoft.com/en-us/ssms/"
+      }
+    },
+    "mongodb-compass": {
+      "website": {
+        "status": 200,
+        "final": "https://www.mongodb.com/products/tools/compass"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://www.mongodb.com/docs/compass/"
+      }
+    },
+    "informatica": {
+      "website": {
+        "status": 200,
+        "final": "https://www.informatica.com/"
+      },
+      "docs": {
+        "status": 403,
+        "final": "https://docs.informatica.com/"
+      }
+    },
+    "airflow": {
+      "website": {
+        "status": 200,
+        "final": "https://airflow.apache.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://airflow.apache.org/docs/"
+      }
+    },
+    "spark": {
+      "website": {
+        "status": 200,
+        "final": "https://spark.apache.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://spark.apache.org/docs/latest/"
+      }
+    },
+    "kafka": {
+      "website": {
+        "status": 200,
+        "final": "https://kafka.apache.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://kafka.apache.org/documentation/"
+      }
+    },
+    "snowflake": {
+      "website": {
+        "status": 403,
+        "final": "https://www.snowflake.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.snowflake.com/en/"
+      }
+    },
+    "databricks": {
+      "website": {
+        "status": 200,
+        "final": "https://www.databricks.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.databricks.com/aws/en"
+      }
+    },
+    "dbt": {
+      "website": {
+        "status": 200,
+        "final": "https://www.getdbt.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.getdbt.com/"
+      }
+    },
+    "nifi": {
+      "website": {
+        "status": 200,
+        "final": "https://nifi.apache.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://nifi.apache.org/documentation/"
+      }
+    },
+    "airbyte": {
+      "website": {
+        "status": 200,
+        "final": "https://airbyte.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.airbyte.com/"
+      }
+    },
+    "fivetran": {
+      "website": {
+        "status": 200,
+        "final": "https://www.fivetran.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://fivetran.com/docs/getting-started"
+      }
+    },
+    "grafana": {
+      "website": {
+        "status": 200,
+        "final": "https://grafana.com/oss/grafana/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://grafana.com/docs/grafana/latest/"
+      }
+    },
+    "prometheus": {
+      "website": {
+        "status": 200,
+        "final": "https://prometheus.io/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://prometheus.io/docs/introduction/overview/"
+      }
+    },
+    "opentelemetry": {
+      "website": {
+        "status": 200,
+        "final": "https://opentelemetry.io/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://opentelemetry.io/docs/"
+      }
+    },
+    "datadog": {
+      "website": {
+        "status": 200,
+        "final": "https://www.datadoghq.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.datadoghq.com/"
+      }
+    },
+    "splunk": {
+      "website": {
+        "status": 403,
+        "final": "https://www.splunk.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://help.splunk.com/en"
+      }
+    },
+    "elk": {
+      "website": {
+        "status": 200,
+        "final": "https://www.elastic.co/elastic-stack"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://www.elastic.co/docs"
+      }
+    },
+    "loki": {
+      "website": {
+        "status": 200,
+        "final": "https://grafana.com/oss/loki/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://grafana.com/docs/loki/latest/"
+      }
+    },
+    "jaeger": {
+      "website": {
+        "status": 200,
+        "final": "https://www.jaegertracing.io/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://www.jaegertracing.io/docs/2.23/"
+      }
+    },
+    "dynatrace": {
+      "website": {
+        "status": 200,
+        "final": "https://www.dynatrace.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.dynatrace.com/latest"
+      }
+    },
+    "new-relic": {
+      "website": {
+        "status": 200,
+        "final": "https://newrelic.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.newrelic.com/"
+      }
+    },
+    "cloudwatch": {
+      "website": {
+        "status": 200,
+        "final": "https://aws.amazon.com/cloudwatch/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+      }
+    },
+    "apache": {
+      "website": {
+        "status": 200,
+        "final": "https://httpd.apache.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://httpd.apache.org/docs/"
+      }
+    },
+    "tomcat": {
+      "website": {
+        "status": 200,
+        "final": "https://tomcat.apache.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://tomcat.apache.org/findhelp.html"
+      }
+    },
+    "nginx": {
+      "website": {
+        "status": 200,
+        "final": "https://nginx.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://nginx.org/en/docs/"
+      }
+    },
+    "iis": {
+      "website": {
+        "status": 200,
+        "final": "https://www.iis.net/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://learn.microsoft.com/en-us/iis/"
+      }
+    },
+    "wildfly": {
+      "website": {
+        "status": 200,
+        "final": "https://www.wildfly.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.wildfly.org/"
+      }
+    },
+    "jetty": {
+      "website": {
+        "status": 200,
+        "final": "https://jetty.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://jetty.org/docs/"
+      }
+    },
+    "github-pages": {
+      "website": {
+        "status": 200,
+        "final": "https://pages.github.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.github.com/en/pages"
+      }
+    },
+    "vercel": {
+      "website": {
+        "status": 200,
+        "final": "https://vercel.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://vercel.com/docs"
+      }
+    },
+    "netlify": {
+      "website": {
+        "status": 200,
+        "final": "https://www.netlify.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.netlify.com/"
+      }
+    },
+    "nexus": {
+      "website": {
+        "status": 200,
+        "final": "https://www.sonatype.com/products/sonatype-nexus-repository"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://help.sonatype.com/en/sonatype-nexus-repository.html"
+      }
+    },
+    "artifactory": {
+      "website": {
+        "status": 200,
+        "final": "https://jfrog.com/artifactory/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.jfrog.com/artifactory/docs/getting-started"
+      }
+    },
+    "docker-hub": {
+      "website": {
+        "status": 200,
+        "final": "https://hub.docker.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.docker.com/docker-hub/"
+      }
+    },
+    "github-packages": {
+      "website": {
+        "status": 200,
+        "final": "https://github.com/features/actions"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.github.com/en/packages"
+      }
+    },
+    "harbor": {
+      "website": {
+        "status": 200,
+        "final": "https://goharbor.io/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://goharbor.io/docs/2.16.0/"
+      }
+    },
+    "extent": {
+      "website": {
+        "status": 0,
+        "final": "https://extentreports.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://github.com/extent-framework/extentreports-java"
+      }
+    },
+    "allure": {
+      "website": {
+        "status": 200,
+        "final": "https://allurereport.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://allurereport.org/docs/"
+      }
+    },
+    "reportportal": {
+      "website": {
+        "status": 403,
+        "final": "https://reportportal.io/"
+      },
+      "docs": {
+        "status": 403,
+        "final": "https://reportportal.io/docs/"
+      }
+    },
+    "windows": {
+      "website": {
+        "status": 403,
+        "final": "https://www.microsoft.com/windows/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://learn.microsoft.com/en-us/windows/"
+      }
+    },
+    "linux": {
+      "website": {
+        "status": 200,
+        "final": "https://www.kernel.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.kernel.org/"
+      }
+    },
+    "ubuntu": {
+      "website": {
+        "status": 200,
+        "final": "https://ubuntu.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://documentation.ubuntu.com/"
+      }
+    },
+    "macos": {
+      "website": {
+        "status": 200,
+        "final": "https://www.apple.com/os/macos/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://support.apple.com/macos"
+      }
+    },
+    "wsl": {
+      "website": {
+        "status": 200,
+        "final": "https://learn.microsoft.com/en-us/windows/wsl/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://learn.microsoft.com/en-us/windows/wsl/"
+      }
+    },
+    "powershell": {
+      "website": {
+        "status": 200,
+        "final": "https://learn.microsoft.com/en-us/powershell/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://learn.microsoft.com/en-us/powershell/"
+      }
+    },
+    "bash": {
+      "website": {
+        "status": 403,
+        "final": "https://www.gnu.org/software/bash/"
+      },
+      "docs": {
+        "status": 403,
+        "final": "https://www.gnu.org/software/bash/manual/"
+      }
+    },
+    "windows-terminal": {
+      "website": {
+        "status": 200,
+        "final": "https://learn.microsoft.com/en-us/windows/terminal/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://learn.microsoft.com/en-us/windows/terminal/"
+      }
+    },
+    "warp": {
+      "website": {
+        "status": 200,
+        "final": "https://www.warp.dev/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://docs.warp.dev/"
+      }
+    },
+    "confluence": {
+      "website": {
+        "status": 200,
+        "final": "https://www.atlassian.com/software/confluence"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://support.atlassian.com/confluence-cloud/"
+      }
+    },
+    "trello": {
+      "website": {
+        "status": 200,
+        "final": "https://trello.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://support.atlassian.com/trello/"
+      }
+    },
+    "azure-boards": {
+      "website": {
+        "status": 200,
+        "final": "https://azure.microsoft.com/en-us/products/devops/boards"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://learn.microsoft.com/en-us/azure/devops/boards/?view=azure-devops"
+      }
+    },
+    "notion": {
+      "website": {
+        "status": 200,
+        "final": "https://www.notion.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://www.notion.com/help"
+      }
+    },
+    "linear": {
+      "website": {
+        "status": 200,
+        "final": "https://linear.app/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://linear.app/docs"
+      }
+    },
+    "figma": {
+      "website": {
+        "status": 200,
+        "final": "https://www.figma.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://help.figma.com/hc/en-us"
+      }
+    },
+    "canva": {
+      "website": {
+        "status": 403,
+        "final": "https://www.canva.com/"
+      },
+      "docs": {
+        "status": 403,
+        "final": "https://www.canva.com/help/"
+      }
+    },
+    "penpot": {
+      "website": {
+        "status": 200,
+        "final": "https://penpot.app/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://help.penpot.app/"
+      }
+    },
+    "mermaid": {
+      "website": {
+        "status": 200,
+        "final": "https://mermaid.js.org/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://mermaid.js.org/intro/"
+      }
+    },
+    "plantuml": {
+      "website": {
+        "status": 200,
+        "final": "https://plantuml.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://plantuml.com/starting"
+      }
+    },
+    "drawio": {
+      "website": {
+        "status": 200,
+        "final": "https://www.drawio.com/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://www.drawio.com/docs/"
+      }
+    },
+    "markdown": {
+      "website": {
+        "status": 200,
+        "final": "https://daringfireball.net/projects/markdown/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://spec.commonmark.org/"
+      }
+    },
+    "swagger-ui": {
+      "website": {
+        "status": 200,
+        "final": "https://swagger.io/open-source/swagger-ui/"
+      },
+      "docs": {
+        "status": 200,
+        "final": "https://swagger.io/docs/open-source-tools/swagger-ui/usage/installation/"
+      }
+    }
+  }
+}

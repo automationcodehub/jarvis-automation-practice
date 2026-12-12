@@ -8,7 +8,8 @@ const types={
   '.css':'text/css; charset=utf-8',
   '.js':'text/javascript; charset=utf-8',
   '.json':'application/json; charset=utf-8',
-  '.svg':'image/svg+xml'
+  '.svg':'image/svg+xml',
+  '.png':'image/png'
 };
 
 export function createPreviewServer({ prefix='' }={}) {
@@ -18,7 +19,7 @@ export function createPreviewServer({ prefix='' }={}) {
     }
     const pathname=new URL(request.url,'http://localhost').pathname;
     const target=pathname===prefix+'/'?'index.html':pathname.slice(prefix.length+1);
-    if(!pathname.startsWith(prefix+'/')||!/^(?:index\.html|(?:assets|js|data|frames)\/[a-zA-Z0-9-]+\.(?:css|js|json|svg|html))$/.test(target)){
+    if(!pathname.startsWith(prefix+'/')||!/^(?:index\.html|(?:assets|js|data|frames)\/[a-zA-Z0-9-]+\.(?:css|js|json|svg|html)|assets\/logos\/[a-zA-Z0-9-]+\.(?:svg|png))$/.test(target)){
       response.writeHead(404).end('Practice resource not found');return;
     }
     try{
