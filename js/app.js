@@ -20,8 +20,10 @@ const storage={get(key){try{return localStorage.getItem(key);}catch{return null;
 let saved;
 try{saved=JSON.parse(storage.get('jarvis-lab-progress'));}catch{saved=[];}
 const completed=new Set(Array.isArray(saved)?saved.filter(id=>modules.some(module=>module.id===id)):[]);
-const hub=createHub({root:view,storage,announce});
+const hub=createHub({root:view,storage,announce,labCompleted:completed});
 const labRoute='learn/testing/automation-practice-lab';
+const labCourse='#testing/automation/automation-practice-lab';
+const labCrumbs='<li><a href="#category/testing">Software Testing</a></li><li><a href="#testing/automation">Automation Testing</a></li>';
 let controller, resetCleanup, toastTimer;
 let search='',category='All';
 
@@ -47,7 +49,7 @@ function announce(message){
 function labDashboard(root=view,embedded=false){
   const next=modules.find(module=>!completed.has(module.id));
   const categories=['All',...new Set(modules.map(module=>module.category))];
-  root.innerHTML=(embedded?'':'<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="#dashboard">Dashboard</a></li><li><a href="#category/testing">Software Testing</a></li><li><span aria-current="page">Automation Practice Lab</span></li></ol></nav>')+
+  root.innerHTML=(embedded?'':'<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="#dashboard">Dashboard</a></li>'+labCrumbs+'<li><a href="'+labCourse+'">Automation Practice Lab course</a></li><li><span aria-current="page">Practice modules</span></li></ol></nav>')+
     '<section class="hero"><div class="hero-copy">'+(embedded?'<h2>Automation Practice Lab</h2>':'<h1>Automation<br><span>Practice Lab</span></h1>')+'<p>Practice web automation, mock API testing and manual QA with hands-on exercises and examples.</p><a class="primary" href="#'+(next?.id||modules[0].id)+'" data-testid="start-practice">'+(completed.size===0?'Start practicing':next?'Continue practicing':'Revisit practice')+' <span aria-hidden="true">↗</span></a></div><div class="radar" aria-hidden="true"><i></i></div></section>'+
     '<section class="stats" aria-label="Lab overview"><div class="stat"><strong>'+modules.length+'</strong><small>Practice modules</small></div><div class="stat"><strong>8</strong><small>Simulated projects</small></div><div class="stat"><strong>'+completed.size+' / '+modules.length+'</strong><small>Modules completed</small><progress value="'+completed.size+'" max="'+modules.length+'" aria-label="Student progress"></progress></div></section>'+
     '<section aria-labelledby="module-library"><div class="section-head"><h2 id="module-library">Practice modules</h2>'+field('module-search','<span class="visually-hidden">Search modules</span>','search','placeholder="Search modules…"')+'</div>'+
@@ -69,7 +71,7 @@ function labDashboard(root=view,embedded=false){
 }
 async function showModule(module,current){
   const index=modules.indexOf(module);
-  view.innerHTML='<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="#dashboard">Dashboard</a></li><li><a href="#category/testing">Software Testing</a></li><li><a href="#lab">Automation Practice Lab</a></li><li><span aria-current="page">'+escape(module.title)+'</span></li></ol></nav>'+
+  view.innerHTML='<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="#dashboard">Dashboard</a></li>'+labCrumbs+'<li><a href="'+labCourse+'">Automation Practice Lab course</a></li><li><a href="#lab">Practice modules</a></li><li><span aria-current="page">'+escape(module.title)+'</span></li></ol></nav>'+
     '<div class="module-heading"><div class="eyebrow">MODULE '+number(index)+' · '+module.category.toUpperCase()+'</div><h1>'+module.title+'</h1><p>'+module.description+'</p></div>'+
     '<div class="row module-actions">'+button('module-complete','Mark complete')+button('module-reset','Reset exercise')+'<a href="#dashboard">Back to dashboard</a></div>'+
     '<section class="panel" aria-labelledby="practice-heading"><h2 id="practice-heading">Practice area</h2><div id="practice" class="exercise-grid"></div></section>'+renderLesson(module);
@@ -116,7 +118,8 @@ function render(focus=false){
   const path=route.split('?')[0];
   const module=modules.find(item=>item.id===route);
   const inLab=route==='lab'||route===labRoute||Boolean(module);
-  const [,categoryId]=path.split('/');
+  const [routeKind,routeCategory]=path.split('/');
+  const categoryId=routeKind==='testing'?'testing':routeCategory;
   byId('lab-module-menu').open=inLab;
   byId('hub-category-menu').open=Boolean(categoryId&&!inLab);
   if(path==='search')byId('hub-search').value=new URLSearchParams(route.split('?')[1]).get('q')??'';

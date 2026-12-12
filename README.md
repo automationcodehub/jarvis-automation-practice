@@ -55,6 +55,29 @@ The dashboard includes 18 categories:
 
 Use the header search to find categories, technologies, topics and practice modules. Technology pages link to their topics and support difficulty filtering when a syllabus is published. My learning lists bookmarks, recently viewed topics and progress. Completion is available only for published topics.
 
+## Software Testing learning track
+
+Open **Dashboard ? Software Testing ? Testing Module ? Course ? Syllabus ? Topic**. Published topics include a lesson, practice, assessment and Markdown notes. Syllabus-only entries remain searchable and say **Coming Soon**. Use the course tabs to access overview, syllabus, learning, practice, assessment and downloads.
+
+| Testing module | Courses | Syllabus topics | Published lessons |
+| --- | ---: | ---: | ---: |
+| Manual Testing | 6 | 60 | 3 |
+| Automation Testing | 8 | 101 | 4 |
+| API Testing | 7 | 67 | 2 |
+| Database Testing (DB Testing) | 8 | 73 | 2 |
+| ETL & ELT Testing | 11 | 100 | 1 |
+| Performance & Load Testing | 7 | 63 | 1 |
+| Security Testing | 8 | 72 | 1 |
+| **Total** | **55** | **536** | **14** |
+
+The 536 syllabus entries include 11 links to existing Automation Practice Lab modules. Those modules use their existing completion state and are counted separately from the 14 published course lessons. Boundary Value Analysis reuses the existing Manual Testing starter and its saved state.
+
+- `#category/testing` displays the seven modules. `#testing/automation` opens the automation course list. `#testing/automation/selenium-java?section=syllabus` opens a syllabus. `#testing/automation/selenium-java/explicit-waits` opens a published lesson.
+- `#testing/automation/automation-practice-lab?section=practice` integrates the original lab. `#lab`, the old lab alias, and the 11 direct module fragments remain valid. Legacy Software Testing tool URLs map to relevant courses. Existing Manual Testing topic URLs still work.
+- `js/testing-syllabus.js` defines syllabus stages separately from `js/testing-content.js`. `js/testing-catalog.js` resolves routes and builds the search index. `js/testing-pages.js` and `js/testing-exercises.js` render pages and run fixture exercises.
+- Course completion counts published lessons only. Bookmarks and progress use the existing learning storage key. Markdown downloads contain the authored syllabus or published lesson content and are generated in the browser.
+- ETL exercises reconcile editable fictional CSV datasets. Performance lessons analyze recorded metrics and send no load. SQL exercises filter or group sample rows in the browser. The security lesson evaluates a fictional permission matrix without sending requests. The mock API runs inside the existing practice page and has no HTTP service behind it.
+
 ## Routes and architecture
 
 - `#dashboard` opens the learning hub. `#category/testing` opens Software Testing. `#lab` and `#learn/testing/automation-practice-lab` open the original lab library. Existing module routes in the table above are still supported.
@@ -67,7 +90,7 @@ Use the header search to find categories, technologies, topics and practice modu
 ## Development roadmap
 
 1. **Phase 1** provides navigation, search, the complete catalog, learning page components, and the integrated Automation Practice Lab. Four starter lessons in JavaScript and Manual Testing demonstrate the working learning experience.
-2. **Phase 2** will expand Programming Languages, Software Testing, Frameworks, Version Control, CI/CD and Database with detailed lessons and practice.
+2. **Phase 2** expands the Software Testing syllabuses and publishes starter lessons in the five priority courses, with additional ETL, performance and defensive security exercises. Next, continue publishing detailed testing lessons and expand Programming Languages, Frameworks, Version Control, CI/CD and Database.
 3. **Phase 3** will populate the remaining categories and expand the practical projects and assessments.
 
 Planned entries say **Coming Soon** or **In Development**. Browser exercises use dummy values. Cloud, database and other external systems require their own environments when a lesson calls for them.

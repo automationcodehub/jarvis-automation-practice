@@ -48,3 +48,25 @@
   .hub-category-card{padding:10px}
   .hub-category-card h3{overflow-wrap:anywhere}
 }
+.testing-module-grid{grid-auto-rows:1fr}
+.testing-module-card h2{font-size:1.08rem}
+.testing-tabs{margin:0 0 16px}
+.testing-tabs a{border-color:var(--control-line);padding:.45rem .7rem;color:var(--ink)}
+.testing-tabs [aria-current=page]{border-color:var(--cyan);color:var(--cyan)}
+.testing-filters{margin-bottom:16px}
+.testing-filters label,.testing-section label:not(.hub-answer){display:grid;min-width:0;gap:5px}
+.testing-filters input{width:100%}
+.testing-unit{border:1px solid var(--line);border-radius:8px;margin-top:10px;padding:9px 12px}
+.testing-topic-list{list-style:none;margin:0;padding:0}
+.testing-topic-list li{display:flex;align-items:center;justify-content:space-between;gap:5px 12px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
+.testing-topic-list li:last-child{border-bottom:0}
+.testing-section{scroll-margin-top:125px}
+.testing-section fieldset{border:1px solid var(--control-line);border-radius:8px;margin:0 0 8px;min-width:0}
+.testing-section form label{margin-bottom:8px}
+.testing-section progress{max-width:380px}
+.testing-definitions{margin:0}
+.testing-definitions dt{font-weight:700}
+.testing-definitions dd{margin:0 0 8px;color:var(--muted)}
+.testing-data-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#testing-course-panel>.hub-lesson-grid{margin-bottom:13px}
+@media(max-width:460px){.testing-module-card h2{overflow-wrap:anywhere}.testing-data-grid{grid-template-columns:minmax(0,1fr)}}

@@ -2,6 +2,8 @@
 import {courses} from './hub-lessons.js';
 import {modules} from './catalog.js';
 import {escape,button,field,result,select,highlightCode} from './ui.js';
+import {testingModules,testingSearch,resolveTesting} from './testing-catalog.js';
+import {renderTestingPage} from './testing-pages.js';
 
 const icons = {
   code:'M8 6 2 12l6 6m8-12 6 6-6 6M14 4l-4 16',
@@ -39,9 +41,13 @@ for (const module of modules) items.push({
   type:'Practice module',title:module.title,description:module.description,href:'#'+module.id,
   keywords:[module.concept,module.how,module.use,module.assignment,...module.positive,...module.negative].join(' ')
 });
+items.push(...testingSearch);
 const byHref=new Map(items.map(item=>[item.href,item]));
 const readyTopics=new Set(hubCatalog.flatMap(category=>category.technologies.flatMap(tech=>
   (courses[category.id+'/'+tech.id]?.topics ?? []).filter(topic=>!topic.status).map(topic=>learnRoute(category.id,tech.id,topic.id)))));
+for (const module of testingModules) {
+  for (const course of module.courses) for (const topic of course.published) readyTopics.add(topic.storage);
+}
 const storageKey='jarvis-hub-learning-v1';
 
 const badge = label => '<span class="badge">'+escape(label)+'</span>';
@@ -52,7 +58,7 @@ const listLinks = values => values.length?'<ul class="hub-link-list">'+values.ma
 const section = (title,body) => '<section class="panel hub-section"><h2>'+escape(title)+'</h2>'+body+'</section>';
 const paragraph = value => '<p>'+escape(value)+'</p>';
 
-export function createHub({root,storage,announce}) {
+export function createHub({root,storage,announce,labCompleted}) {
   const saved=readState();
   const bookmarks=new Set(saved.bookmarks);
   const completed=new Set(saved.completed);
@@ -69,6 +75,12 @@ export function createHub({root,storage,announce}) {
   function save() {
     storage.set(storageKey,JSON.stringify({bookmarks:[...bookmarks],completed:[...completed],recent}));
   }
+
+  const learning={
+    bookmarks,completed,
+    visit(href){recent=[href,...recent.filter(item=>item!==href)].slice(0,8);save();},
+    toggle(collection,href){if(collection.has(href))collection.delete(href);else collection.add(href);save();}
+  };
 
   function dashboard() {
     root.innerHTML='<section class="hub-hero"><div class="hero-copy"><div class="eyebrow">JARVIS TECHNOLOGY</div><h1>IT Learning &amp;<br><span>Practice Hub</span></h1><p>Explore technology learning paths and build practical skills in the Automation Practice Lab.</p><div class="row"><a class="primary" href="#lab">Open Automation Practice Lab</a><a class="hub-secondary" href="#my-learning">My learning</a></div></div><div class="radar" aria-hidden="true"><i></i></div></section>'+
@@ -107,7 +119,7 @@ export function createHub({root,storage,announce}) {
 
   function topicPage(category,tech,course,topic,signal) {
     const href=learnRoute(category.id,tech.id,topic.id);
-    recent=[href,...recent.filter(item=>item!==href)].slice(0,8);save();
+    learning.visit(href);
     root.innerHTML=crumbs([[category.title,categoryRoute(category.id)],[tech.title,tech.href],[topic.title]])+
       headings(topic.title,topic.overview)+
       '<div class="row module-actions">'+badge(topic.level)+button('hub-bookmark','Bookmark topic','aria-pressed="'+bookmarks.has(href)+'"')+'<a href="'+tech.href+'">Back to syllabus</a></div>';
@@ -191,6 +203,11 @@ export function createHub({root,storage,announce}) {
   function render(route,signal) {
     const [path,parameters='']=route.split('?');
     const [kind,cid,tid,topicId,...extra]=path.split('/');
+    const testing=resolveTesting(path);
+    if(testing){
+      renderTestingPage({root,route:testing,params:new URLSearchParams(parameters),signal,icon,learning,announce,labCompleted});
+      return true;
+    }
     if(path==='search'){
       searchPage(new URLSearchParams(parameters).get('q') ?? '');return true;
     }
