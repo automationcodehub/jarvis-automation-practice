@@ -1,0 +1,7 @@
+﻿{
+  "lab": "Jarvis Automation Practice Lab",
+  "records": [
+    {"id": 1, "name": "Browser smoke suite", "status": "Active"},
+    {"id": 2, "name": "Regression suite", "status": "Paused"}
+  ]
+}
