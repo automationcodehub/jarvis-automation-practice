@@ -25,7 +25,11 @@ export function advanced({root,el,on,click,later,show,signal}) {
     box('Infinite scrolling','<div id="advanced-scroll" data-testid="advanced-scroll" class="scrollbox" tabindex="0" aria-label="Infinite records"></div>'+result('advanced-scroll-result'))+
     box('Tooltip and browser storage','<span class="tooltip-wrap">'+button('advanced-tooltip','Show tooltip','aria-describedby="advanced-tooltip-text"')+'<span class="tooltip" id="advanced-tooltip-text" role="tooltip">Practice tooltip</span></span>'+button('advanced-save','Write demo values')+button('advanced-read','Read demo values')+button('advanced-clear','Clear demo values')+result('advanced-storage-result'));
   const shadow=el('advanced-shadow').attachShadow({mode:'open'});
-  shadow.innerHTML='<button type="button" id="shadow-button" name="shadow-action" class="shadow-control" data-testid="shadow-button">Activate shadow button</button><output id="shadow-result" data-testid="shadow-result" aria-live="polite"></output>';
+  shadow.innerHTML='<style>'+
+    'button{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--control-line);border-radius:8px;padding:.55rem .75rem;max-width:100%;cursor:pointer;transition:var(--theme-transition)}'+
+    'button:hover{border-color:var(--cyan)}button:focus-visible{outline:2px solid var(--ring);outline-offset:3px}'+
+    'output{color:var(--cyan);transition:var(--theme-transition)}@media(prefers-reduced-motion:reduce){button,output{transition:none}}'+
+    '</style><button type="button" id="shadow-button" name="shadow-action" class="shadow-control" data-testid="shadow-button">Activate shadow button</button><output id="shadow-result" data-testid="shadow-result" aria-live="polite"></output>';
   shadow.querySelector('button').addEventListener('click',()=>{shadow.querySelector('output').textContent=' Shadow action complete';},{signal});
   on('advanced-upload','change',()=>{const file=el('advanced-upload').files[0];show('advanced-file-result',!file?'No file selected':/\.(txt|json)$/i.test(file.name)?file.name+' · '+file.size+' bytes':'Choose a .txt or .json file');});
   click('advanced-break-image',()=>{

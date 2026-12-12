@@ -1,4 +1,4 @@
-﻿import {attr,button,field,select,result,box} from './ui.js';
+import {attr,button,field,select,result,box,highlightCode} from './ui.js';
 
 const reply=(status,body)=>({status,body});
 const statuses={200:'OK',201:'Created',204:'No Content',400:'Bad Request',401:'Unauthorized',404:'Not Found',405:'Method Not Allowed',422:'Unprocessable Content'};
@@ -40,6 +40,8 @@ export function api({root,el,on,show},fixtures){
   on('api-form','submit',event=>{
     event.preventDefault();
     const response=request({method:el('api-method').value,path:el('api-path').value.trim(),token:el('api-token').value.trim(),body:el('api-body').value});
-    show('api-status',response.status+' '+statuses[response.status]);show('api-response',response.body===null?'No response body':JSON.stringify(response.body,null,2));
+    show('api-status',response.status+' '+statuses[response.status]);
+    if (response.body===null) show('api-response','No response body');
+    else el('api-response').innerHTML=highlightCode(JSON.stringify(response.body,null,2),'json');
   });
 }

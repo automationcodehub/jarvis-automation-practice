@@ -1,4 +1,4 @@
-﻿import {escape,button} from './ui.js';
+import {escape,button,highlightCode} from './ui.js';
 
 function examples(module){
   const {id,target,output,expected,setup,dialog,shadow}=module;
@@ -70,6 +70,6 @@ export function renderLesson(module){
     '<section class="panel" aria-labelledby="code-heading"><h2 id="code-heading">Automation examples</h2><p>Run from a fresh module at localhost:8000. Java examples use Selenium 4 and java.time.Duration. TestNG adds org.testng.Assert and org.testng.annotations.Test. Bind the Cucumber scenario steps to browser actions in your runner.</p>'+
     (module.expectedFailure?'<p>The automation example asserts the requirement and exposes the intentional defect.</p>':'')+
     '<details><summary>CSS and XPath locators</summary><pre>CSS: '+escape(css)+'\nXPath: '+escape(xpath)+'</pre></details>'+
-    snippets.map(([label,code],i)=>'<details><summary>'+escape(label)+'</summary>'+button('copy-'+i,'Copy code','data-copy="code-'+i+'" aria-label="Copy '+escape(label)+' code"')+'<pre><code id="code-'+i+'">'+escape(code)+'</code></pre></details>').join('')+'</section>'+
+    snippets.map(([label,code],i)=>'<details><summary>'+escape(label)+'</summary>'+button('copy-'+i,'Copy code','data-copy="code-'+i+'" aria-label="Copy '+escape(label)+' code"')+'<pre><code id="code-'+i+'">'+highlightCode(code)+'</code></pre></details>').join('')+'</section>'+
     '<section class="panel"><h2>Interview question</h2><h3>'+escape(module.interview[0])+'</h3><p>'+escape(module.interview[1])+'</p><h2>Student assignment</h2><p>'+escape(module.assignment)+'</p></section>';
 }

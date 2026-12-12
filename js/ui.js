@@ -16,3 +16,19 @@ export function context(root, signal) {
   };
   return {el,on,show,click,later,root,signal};
 }
+
+export function highlightCode(source, format = 'source') {
+  const tokens = format === 'json'
+    ? /("(?:\\.|[^"\\\r\n])*")|\b(?:true|false|null)\b/g
+    : /("(?:\\.|[^"\\\r\n])*"|'(?:\\.|[^'\\\r\n])*')|(\/\/[^\r\n]*)|(?:@[A-Za-z]+\b|\b(?:import|from|const|let|async|await|new|public|void|try|finally|if|throw|return|true|false|null|Feature|Scenario|Given|When|Then|And)\b)/g;
+  let html = '';
+  let end = 0;
+  for (const match of source.matchAll(tokens)) {
+    const [token, string, comment] = match;
+    const style = string ? 'string' : comment ? 'comment' : 'keyword';
+    html += escape(source.slice(end, match.index)) +
+      '<span class="code-' + style + '">' + escape(token) + '</span>';
+    end = match.index + token.length;
+  }
+  return html + escape(source.slice(end));
+}

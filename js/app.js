@@ -33,15 +33,6 @@ mobile.addEventListener('change',event=>sidebar(event.matches));
 byId('sidebar-toggle').addEventListener('click',()=>sidebar(!shell.classList.contains('collapsed')));
 nav.addEventListener('click',event=>{if(mobile.matches&&event.target.closest('a'))sidebar(true);});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&mobile.matches&&!shell.classList.contains('collapsed')){sidebar(true);byId('sidebar-toggle').focus();}});
-function theme(value){
-  document.documentElement.dataset.theme=value;
-  byId('theme-toggle').textContent=value==='light'?'☾':'☼';
-  byId('theme-toggle').setAttribute('aria-label',value==='light'?'Switch to dark theme':'Switch to light theme');
-}
-theme(storage.get('jarvis-lab-theme')==='light'?'light':'dark');
-byId('theme-toggle').addEventListener('click',()=>{
-  const next=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(next);storage.set('jarvis-lab-theme',next);
-});
 function announce(message){
   clearTimeout(toastTimer);byId('announcement').textContent=message;
   toastTimer=setTimeout(()=>{byId('announcement').textContent='';},2700);
