@@ -3,24 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Hands-on web, API and manual testing exercises from Jarvis Technology.">
-<title>Jarvis Automation Practice Lab</title>
+<meta name="description" content="Explore IT learning paths and hands-on automation testing exercises from Jarvis Technology.">
+<title>Jarvis IT Learning &amp; Practice Hub</title>
 <script src="./js/theme.js"></script>
 <link rel="icon" href="./assets/terminal.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./assets/styles.css">
+<link rel="stylesheet" href="./assets/hub.css">
 <script type="module" src="./js/app.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="shell">
-<aside id="sidebar" aria-label="Lab navigation">
+<aside id="sidebar" aria-label="Site navigation">
 <a href="#dashboard" class="brand"><span class="brand-mark" aria-label="Jarvis Technology logo placeholder">J</span><span><strong>JARVIS</strong><small>TECHNOLOGY</small></span></a>
 <div class="side-caption">WORKSPACE</div>
-<nav id="navigation" aria-label="Practice modules"></nav>
+<nav id="hub-navigation" aria-label="Learning hub"></nav>
+<details class="hub-side-group" id="hub-category-menu"><summary>Categories</summary><nav id="hub-category-navigation" aria-label="Learning categories"></nav></details>
+<details class="hub-side-group" id="lab-module-menu"><summary>Practice modules</summary><nav id="navigation" aria-label="Practice modules"></nav></details>
 <div class="side-bottom"><span class="status-light"></span> Practice environment</div>
 </aside>
 <div class="workspace">
-<header class="toolbar"><div class="toolbar-start"><button type="button" id="sidebar-toggle" class="icon-button" aria-label="Toggle sidebar" aria-controls="sidebar" aria-expanded="true" data-testid="sidebar-toggle">☰</button><span class="toolbar-title">Automation Practice Lab</span></div><div class="toolbar-end">
+<header class="toolbar"><div class="toolbar-start"><button type="button" id="sidebar-toggle" class="icon-button" aria-label="Toggle sidebar" aria-controls="sidebar" aria-expanded="true" data-testid="sidebar-toggle">☰</button><span class="toolbar-title">IT Learning &amp; Practice Hub</span></div>
+<form id="hub-search-form" class="hub-search" role="search"><label for="hub-search" class="visually-hidden">Search technologies, topics and practice</label><input type="search" id="hub-search" name="q" data-testid="hub-search" placeholder="Search technologies and topics" maxlength="120"><button type="submit" data-testid="hub-search-submit">Search</button></form>
+<div class="toolbar-end">
 <div class="theme-control">
 <button type="button" id="theme-toggle" class="icon-button" aria-labelledby="theme-tooltip" data-testid="theme-toggle">
 <svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
@@ -30,7 +35,7 @@
 </div>
 <span class="avatar" aria-label="Trainer Prabu Meganathan">PM</span></div></header>
 <main id="main" tabindex="-1"><div id="view"><p>Loading the practice lab…</p></div></main>
-<footer><span>Jarvis Technology · Automation Practice Lab</span><span>Trainer <strong>Prabu Meganathan</strong></span></footer>
+<footer><span>Jarvis Technology · IT Learning &amp; Practice Hub</span><span>Trainer <strong>Prabu Meganathan</strong></span></footer>
 </div>
 </div>
 <div id="announcement" class="toast" role="status" aria-live="polite"></div>

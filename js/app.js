@@ -5,6 +5,8 @@ import {waits,advanced,challenges} from './stateful.js';
 import {tables,simulations} from './records.js';
 import {api} from './mock-api.js';
 import {context,escape,button,field} from './ui.js';
+import {createHub} from './hub.js';
+import {hubCatalog,categoryRoute} from './hub-catalog.js';
 
 const renderers={basics,forms,dropdowns,browser,tables,actions,waits,advanced,projects:simulations,api,bugs:challenges};
 const labFixtures=fetch('./data/practice-sample.json').then(response=>{
@@ -18,12 +20,16 @@ const storage={get(key){try{return localStorage.getItem(key);}catch{return null;
 let saved;
 try{saved=JSON.parse(storage.get('jarvis-lab-progress'));}catch{saved=[];}
 const completed=new Set(Array.isArray(saved)?saved.filter(id=>modules.some(module=>module.id===id)):[]);
+const hub=createHub({root:view,storage,announce});
+const labRoute='learn/testing/automation-practice-lab';
 let controller, resetCleanup, toastTimer;
 let search='',category='All';
 
 const number=i=>String(i+1).padStart(2,'0');
 const moduleLink=(module,i)=>'<a href="#'+module.id+'"><span class="nav-number">'+number(i)+'</span>'+module.title+'</a>';
 nav.innerHTML='<a href="#dashboard"><span class="nav-number">⌂</span>Dashboard</a>'+modules.map(moduleLink).join('');
+byId('hub-navigation').innerHTML='<a href="#dashboard">Dashboard</a><a href="#my-learning">My learning</a><a href="#lab">Automation Practice Lab</a>';
+byId('hub-category-navigation').innerHTML=hubCatalog.map(category=>'<a href="'+categoryRoute(category.id)+'">'+escape(category.title)+'</a>').join('');
 function sidebar(closed){
   shell.classList.toggle('collapsed',closed);
   byId('sidebar-toggle').setAttribute('aria-expanded',String(!closed));
@@ -31,17 +37,18 @@ function sidebar(closed){
 sidebar(mobile.matches);
 mobile.addEventListener('change',event=>sidebar(event.matches));
 byId('sidebar-toggle').addEventListener('click',()=>sidebar(!shell.classList.contains('collapsed')));
-nav.addEventListener('click',event=>{if(mobile.matches&&event.target.closest('a'))sidebar(true);});
+byId('sidebar').addEventListener('click',event=>{if(mobile.matches&&event.target.closest('a'))sidebar(true);});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&mobile.matches&&!shell.classList.contains('collapsed')){sidebar(true);byId('sidebar-toggle').focus();}});
 function announce(message){
   clearTimeout(toastTimer);byId('announcement').textContent=message;
   toastTimer=setTimeout(()=>{byId('announcement').textContent='';},2700);
 }
 
-function dashboard(){
+function labDashboard(root=view,embedded=false){
   const next=modules.find(module=>!completed.has(module.id));
   const categories=['All',...new Set(modules.map(module=>module.category))];
-  view.innerHTML='<section class="hero"><div class="hero-copy"><div class="eyebrow">JARVIS TECHNOLOGY</div><h1>Automation<br><span>Practice Lab</span></h1><p>Practice web automation, mock API testing and manual QA with hands-on exercises and examples.</p><a class="primary" href="#'+(next?.id||modules[0].id)+'" data-testid="start-practice">'+(completed.size===0?'Start practicing':next?'Continue practicing':'Revisit practice')+' <span aria-hidden="true">↗</span></a></div><div class="radar" aria-hidden="true"><i></i></div></section>'+
+  root.innerHTML=(embedded?'':'<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="#dashboard">Dashboard</a></li><li><a href="#category/testing">Software Testing</a></li><li><span aria-current="page">Automation Practice Lab</span></li></ol></nav>')+
+    '<section class="hero"><div class="hero-copy">'+(embedded?'<h2>Automation Practice Lab</h2>':'<h1>Automation<br><span>Practice Lab</span></h1>')+'<p>Practice web automation, mock API testing and manual QA with hands-on exercises and examples.</p><a class="primary" href="#'+(next?.id||modules[0].id)+'" data-testid="start-practice">'+(completed.size===0?'Start practicing':next?'Continue practicing':'Revisit practice')+' <span aria-hidden="true">↗</span></a></div><div class="radar" aria-hidden="true"><i></i></div></section>'+
     '<section class="stats" aria-label="Lab overview"><div class="stat"><strong>'+modules.length+'</strong><small>Practice modules</small></div><div class="stat"><strong>8</strong><small>Simulated projects</small></div><div class="stat"><strong>'+completed.size+' / '+modules.length+'</strong><small>Modules completed</small><progress value="'+completed.size+'" max="'+modules.length+'" aria-label="Student progress"></progress></div></section>'+
     '<section aria-labelledby="module-library"><div class="section-head"><h2 id="module-library">Practice modules</h2>'+field('module-search','<span class="visually-hidden">Search modules</span>','search','placeholder="Search modules…"')+'</div>'+
     '<div class="row filters" aria-label="Module categories">'+categories.map(label=>button('filter-'+label.toLowerCase(),label,'data-category="'+label+'" aria-pressed="'+(label===category)+'"')).join('')+'</div><div id="module-cards" class="card-grid" aria-live="polite"></div></section>';
@@ -52,17 +59,18 @@ function dashboard(){
   }
   const input=byId('module-search');input.value=search;
   input.addEventListener('input',()=>{search=input.value;draw();},{signal:controller.signal});
-  view.querySelector('.filters').addEventListener('click',event=>{
+  root.querySelector('.filters').addEventListener('click',event=>{
     const filter=event.target.closest('[data-category]');if(!filter)return;
     category=filter.dataset.category;
-    for(const item of view.querySelectorAll('[data-category]'))item.setAttribute('aria-pressed',String(item===filter));
+    for(const item of root.querySelectorAll('[data-category]'))item.setAttribute('aria-pressed',String(item===filter));
     draw();
   },{signal:controller.signal});
   draw();
 }
 async function showModule(module,current){
   const index=modules.indexOf(module);
-  view.innerHTML='<div class="module-heading"><div class="eyebrow">MODULE '+number(index)+' · '+module.category.toUpperCase()+'</div><h1>'+module.title+'</h1><p>'+module.description+'</p></div>'+
+  view.innerHTML='<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="#dashboard">Dashboard</a></li><li><a href="#category/testing">Software Testing</a></li><li><a href="#lab">Automation Practice Lab</a></li><li><span aria-current="page">'+escape(module.title)+'</span></li></ol></nav>'+
+    '<div class="module-heading"><div class="eyebrow">MODULE '+number(index)+' · '+module.category.toUpperCase()+'</div><h1>'+module.title+'</h1><p>'+module.description+'</p></div>'+
     '<div class="row module-actions">'+button('module-complete','Mark complete')+button('module-reset','Reset exercise')+'<a href="#dashboard">Back to dashboard</a></div>'+
     '<section class="panel" aria-labelledby="practice-heading"><h2 id="practice-heading">Practice area</h2><div id="practice" class="exercise-grid"></div></section>'+renderLesson(module);
   const signal=current.signal;
@@ -87,23 +95,46 @@ async function showModule(module,current){
   };
   signal.addEventListener('abort',()=>exerciseController?.abort(),{once:true});
   byId('module-reset').addEventListener('click',()=>mount(true),{signal});
-  view.addEventListener('click',async event=>{
-    const copyButton=event.target.closest('[data-copy]');if(!copyButton)return;
-    const code=byId(copyButton.dataset.copy);
-    try{await navigator.clipboard.writeText(code.textContent);announce('Code copied');}
-    catch{const range=document.createRange();range.selectNodeContents(code);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);announce('Code selected. Use your copy shortcut.');}
-  },{signal});
   await mount();
 }
+view.addEventListener('click',async event=>{
+  const copyButton=event.target.closest('[data-copy]');if(!copyButton)return;
+  const code=byId(copyButton.dataset.copy);
+  try{await navigator.clipboard.writeText(code.textContent);announce('Code copied');}
+  catch{const range=document.createRange();range.selectNodeContents(code);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);announce('Code selected. Use your copy shortcut.');}
+});
+byId('hub-search-form').addEventListener('submit',event=>{
+  event.preventDefault();
+  const query=byId('hub-search').value.trim();
+  const destination='#search?'+new URLSearchParams({q:query});
+  if(location.hash===destination)render(true);else location.hash=destination;
+});
+document.querySelector('.skip').addEventListener('click',event=>{event.preventDefault();byId('main').focus();});
 function render(focus=false){
   controller?.abort();resetCleanup=undefined;controller=new AbortController();
-  const route=location.hash.slice(1)||'dashboard';
+  const route=location.hash==='#main'?'dashboard':location.hash.slice(1)||'dashboard';
+  const path=route.split('?')[0];
   const module=modules.find(item=>item.id===route);
+  const inLab=route==='lab'||route===labRoute||Boolean(module);
+  const [,categoryId]=path.split('/');
+  byId('lab-module-menu').open=inLab;
+  byId('hub-category-menu').open=Boolean(categoryId&&!inLab);
+  if(path==='search')byId('hub-search').value=new URLSearchParams(route.split('?')[1]).get('q')??'';
   for(const link of nav.querySelectorAll('a')){
-    if(link.hash==='#'+(module?.id||'dashboard'))link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+    if(link.hash==='#'+(module?.id||path))link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
   }
-  document.title=module?module.title+' | Jarvis Automation Practice Lab':'Jarvis Automation Practice Lab';
-  if(module)showModule(module,controller);else dashboard();
+  for(const link of byId('hub-navigation').querySelectorAll('a')){
+    if(link.hash==='#'+path||(!module&&inLab&&link.hash==='#lab'))link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+  }
+  for(const link of byId('hub-category-navigation').querySelectorAll('a')){
+    if(link.hash==='#category/'+categoryId)link.setAttribute('aria-current',path==='category/'+categoryId?'page':'location');else link.removeAttribute('aria-current');
+  }
+  if(module)showModule(module,controller);
+  else if(inLab)labDashboard();
+  else if(route==='dashboard')labDashboard(hub.dashboard(),true);
+  else if(!hub.render(route,controller.signal))view.innerHTML='<h1>Page unavailable</h1><p><a href="#dashboard">Return to the dashboard</a></p>';
+  view.dataset.route=route;
+  document.title=(view.querySelector('h1')?.textContent??'Dashboard')+' | Jarvis Technology';
   if(focus){byId('main').focus({preventScroll:true});window.scrollTo(0,0);}
 }
 window.addEventListener('hashchange',()=>render(true));render();

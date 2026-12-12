@@ -1,8 +1,8 @@
-# Jarvis Automation Practice Lab
+# Jarvis IT Learning & Practice Hub
 
 **Jarvis Technology · Trainer Prabu Meganathan**
 
-A static training website for web automation, mock API testing and manual QA. The site runs with HTML, CSS, vanilla JavaScript and JSON, with no build step or runtime dependencies.
+A static learning hub and hands-on automation lab built with HTML, CSS, vanilla JavaScript and JSON. There is no build step or runtime dependency.
 
 ## Run locally
 
@@ -40,14 +40,37 @@ The dummy login is `student@example.test` with password `JarvisDemo123!`. Regist
 
 **Reset exercise** restores that module's fixtures. Completion and theme persist in localStorage. Project, table, mock API and login changes are held in memory for the current module visit. The storage exercise uses its own demo keys. Uploads show local file metadata. Use dummy files and fictional data throughout. The two broken resource URLs in Advanced Automation deliberately fail.
 
-## Project layout
+## Learning hub
 
-- `index.html` provides the dashboard shell and the entry point.
-- `assets/` contains the shared styles and local SVG.
-- `js/` contains routes, lessons and exercises.
-- `data/` contains the downloadable JSON and mock API fixtures.
-- `frames/` contains same-origin iframe and browser destination pages.
+The dashboard includes 18 categories:
+
+| | | |
+| --- | --- | --- |
+| Programming Languages | Software Testing | Frameworks |
+| Version Control | CI/CD | Cloud Computing |
+| Database | Monitoring & Observability | Servers |
+| Containers & DevOps | API & Web Services | Operating Systems |
+| Security Testing | AI & Developer Tools | Project Management |
+| Real-Time Projects | Interview Preparation | Learning Resources |
+
+Use the header search to find categories, technologies, topics and practice modules. Technology pages link to their topics and support difficulty filtering when a syllabus is published. My learning lists bookmarks, recently viewed topics and progress. Completion is available only for published topics.
+
+## Routes and architecture
+
+- `#dashboard` opens the learning hub. `#category/testing` opens Software Testing. `#lab` and `#learn/testing/automation-practice-lab` open the original lab library. Existing module routes in the table above are still supported.
+- `#learn/programming/javascript` opens a technology. `#learn/programming/javascript/values-and-variables` opens a specific lesson. `#search?q=javascript` and `#my-learning` open search and saved activity.
+- `index.html` and `js/app.js` provide the shared shell and hash routing. `js/hub-catalog.js` owns category and technology slugs. `js/hub-lessons.js` contains starter learning materials. `js/hub.js` renders the catalog, lessons, search, exercises and learning activity.
+- `js/catalog.js` and the existing practice files contain the 11 automation modules. `js/theme.js` applies the shared theme before styles load in the main page, frames and popup. `data/` holds mock API fixtures and a downloadable JSON sample.
+- The theme and automation progress still use `jarvis-lab-theme` and `jarvis-lab-progress`. New learning activity uses `jarvis-hub-learning-v1`. Activity stays in the current browser profile. Lesson notes are generated locally when requested.
 - `tools/preview.mjs` serves a local preview with Node.js 18 or newer.
+
+## Development roadmap
+
+1. **Phase 1** provides navigation, search, the complete catalog, learning page components, and the integrated Automation Practice Lab. Four starter lessons in JavaScript and Manual Testing demonstrate the working learning experience.
+2. **Phase 2** will expand Programming Languages, Software Testing, Frameworks, Version Control, CI/CD and Database with detailed lessons and practice.
+3. **Phase 3** will populate the remaining categories and expand the practical projects and assessments.
+
+Planned entries say **Coming Soon** or **In Development**. Browser exercises use dummy values. Cloud, database and other external systems require their own environments when a lesson calls for them.
 
 ## Publish after review
 
