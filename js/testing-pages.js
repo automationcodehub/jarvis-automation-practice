@@ -168,7 +168,7 @@ function renderTopic({root,module,course,topic,signal,learning,announce}) {
     button('testing-jump-practice','Go to practice','data-jump="testing-practice"')+
     button('testing-jump-quiz','Go to assessment','data-jump="testing-assessment"')+
     button('testing-jump-download','Go to download','data-jump="testing-download"')+'</div>'+
-    '<div class="hub-lesson-grid">'+
+    '<div class="hub-lesson-grid testing-lesson-grid">'+
     section('What, Why, When and How','<dl class="testing-definitions">'+[['What',lesson.overview],['Why',lesson.why],['When',lesson.when],['How',lesson.how]].map(([term,value])=>'<dt>'+term+'</dt><dd>'+escape(value)+'</dd>').join('')+'</dl>')+
     section('Learning objectives',list([lesson.how,'Explain the expected outcome of the positive and negative cases.']))+
     section('Prerequisites and setup',p(course.guide.prerequisites)+p(course.guide.setup)+referenceLink(course))+

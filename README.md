@@ -63,6 +63,7 @@ The build command stages the site in a fresh `dist/pages-*` directory and prints
 | --- | --- |
 | Node.js on Windows | 8 passed, including project-path HTTP routes and preview lifecycle |
 | Chrome on Windows | 270 distinct Playwright cases passed across light and dark themes at 360, 768, and 1440 CSS pixels. The matrix was completed across a checkpointed run and targeted continuation. |
+| Tablet overflow regression | The first hosted Chromium run passed 268 of 270 cases and exposed document overflow on the Explicit Waits lesson in both tablet themes. Testing lessons now use a single column at tablet widths and wrap long text. Code examples retain horizontal scrolling. |
 | Accessibility | No axe-core violations on the 20 audited routes in any of the six theme and viewport combinations |
 | Firefox mobile smoke | Three cases passed when retried with one worker and a 90-second test limit. The initial run timed out before the Explorer download click, during sidebar measurement after the sidebar was visible, and during page setup. The isolated retries support a runtime-delay diagnosis. Firefox coverage is limited to those three mobile-light cases. |
 | Pages staging | All 54 packaged files matched the public source files byte for byte, including `.nojekyll` |

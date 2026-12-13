@@ -62,7 +62,8 @@
 .testing-topic-list{list-style:none;margin:0;padding:0}
 .testing-topic-list li{display:flex;align-items:center;justify-content:space-between;gap:5px 12px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
 .testing-topic-list li:last-child{border-bottom:0}
-.testing-section{scroll-margin-top:125px}
+.testing-section{scroll-margin-top:125px;overflow-wrap:anywhere}
+@media(max-width:900px){.testing-lesson-grid{grid-template-columns:minmax(0,1fr)}}
 .testing-section fieldset{border:1px solid var(--control-line);border-radius:8px;margin:0 0 8px;min-width:0}
 .testing-section form label{margin-bottom:8px}
 .testing-section progress{max-width:380px}
