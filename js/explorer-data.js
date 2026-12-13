@@ -213,7 +213,7 @@ docker-hub|Docker Hub|hub.docker.com/|docs.docker.com/docker-hub/|container imag
 github-packages|GitHub Packages|github.com/features/packages|docs.github.com/en/packages|package registry and access control
 harbor|Harbor|goharbor.io/|/docs/|OCI registry and artifact policies`],
 ['reports','Reporting Tools',`
-extent|Extent Reports|extentreports.com/|github.com/extent-framework/extentreports-java|HTML reports for automated test runs
+extent|Extent Reports|github.com/extent-framework/extentreports-java|github.com/extent-framework/extentreports-java#extentreports-5|HTML reports for automated test runs
 allure|Allure Report|allurereport.org/|/docs/|test reports, steps and attachments
 reportportal|ReportPortal|reportportal.io/|/docs/|centralized execution reports and triage`],
 ['os','Operating Systems and Terminals',`

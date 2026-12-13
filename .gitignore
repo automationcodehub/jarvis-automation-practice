@@ -2,6 +2,8 @@
 *.iml
 node_modules/
 dist/
+test-results/
+playwright-report/
 .env
 .DS_Store
 Thumbs.db

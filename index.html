@@ -13,10 +13,10 @@
 <script type="module" src="./js/app.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" tabindex="0">Skip to content</a>
 <div class="shell">
 <aside id="sidebar" aria-label="Site navigation">
-<a href="#dashboard" class="brand"><span class="brand-mark" aria-label="Jarvis Technology logo placeholder">J</span><span><strong>JARVIS</strong><small>TECHNOLOGY</small></span></a>
+<a href="#dashboard" class="brand"><span class="brand-mark" aria-hidden="true">J</span><span><strong>JARVIS</strong><small>TECHNOLOGY</small></span></a>
 <div class="side-caption">WORKSPACE</div>
 <nav id="hub-navigation" aria-label="Learning hub"></nav>
 <details class="hub-side-group" id="hub-category-menu"><summary>Categories</summary><nav id="hub-category-navigation" aria-label="Learning categories"></nav></details>
@@ -25,7 +25,7 @@
 </aside>
 <div class="workspace">
 <header class="toolbar"><div class="toolbar-start"><button type="button" id="sidebar-toggle" class="icon-button" aria-label="Toggle sidebar" aria-controls="sidebar" aria-expanded="true" data-testid="sidebar-toggle">☰</button><span class="toolbar-title">IT Learning &amp; Practice Hub</span></div>
-<form id="hub-search-form" class="hub-search" role="search"><label for="hub-search" class="visually-hidden">Search technologies, topics and practice</label><input type="search" id="hub-search" name="q" data-testid="hub-search" placeholder="Search technologies and topics" maxlength="120"><button type="submit" data-testid="hub-search-submit">Search</button></form>
+<form id="hub-search-form" class="hub-search" role="search" aria-label="Learning hub"><label for="hub-search" class="visually-hidden">Search technologies, topics and practice</label><input type="search" id="hub-search" name="q" data-testid="hub-search" placeholder="Search technologies and topics" maxlength="120"><button type="submit" data-testid="hub-search-submit">Search</button></form>
 <div class="toolbar-end">
 <div class="theme-control">
 <button type="button" id="theme-toggle" class="icon-button" aria-labelledby="theme-tooltip" data-testid="theme-toggle">
@@ -34,7 +34,7 @@
 </button>
 <span id="theme-tooltip" class="theme-tooltip" role="tooltip">Switch to Light Mode</span>
 </div>
-<span class="avatar" aria-label="Trainer Prabu Meganathan">PM</span></div></header>
+<span class="avatar" aria-hidden="true">PM</span></div></header>
 <main id="main" tabindex="-1"><div id="view"><p>Loading the practice lab…</p></div></main>
 <footer><span>Jarvis Technology · IT Learning &amp; Practice Hub</span><span>Trainer <strong>Prabu Meganathan</strong></span></footer>
 </div>

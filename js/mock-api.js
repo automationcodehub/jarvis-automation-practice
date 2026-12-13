@@ -36,7 +36,7 @@ export function api({root,el,on,show},fixtures){
   root.innerHTML=box('Mock API request builder','<p>These requests are simulated in this browser. GitHub Pages serves the static lab. No HTTP request is sent to these mock routes.</p><p>Read <code>/records</code> or <code>/records/1</code>. POST to <code>/records</code>. PUT, PATCH and DELETE target a record ID. Mutations use <code>Bearer jarvis-demo-token</code>.</p>'+
     '<form id="api-form" novalidate><div class="row">'+select('api-method','Method',['GET','POST','PUT','PATCH','DELETE'])+field('api-path','Mock path','text','value="/records"')+field('api-token','Mock Authorization','text','placeholder="Bearer jarvis-demo-token"')+'</div>'+
     '<label for="api-body">JSON request body<textarea '+attr('api-body')+' rows="4">{"name":"Practice record","status":"Active"}</textarea></label><button type="submit" '+attr('api-send')+'>Send mock request</button></form>',true)+
-    box('Mock response',result('api-status')+'<pre id="api-response" data-testid="api-response" aria-live="polite">Send a mock request to inspect its response.</pre>',true);
+    box('Mock response',result('api-status')+'<pre tabindex="0" id="api-response" data-testid="api-response" aria-live="polite">Send a mock request to inspect its response.</pre>',true);
   on('api-form','submit',event=>{
     event.preventDefault();
     const response=request({method:el('api-method').value,path:el('api-path').value.trim(),token:el('api-token').value.trim(),body:el('api-body').value});

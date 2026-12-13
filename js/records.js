@@ -1,4 +1,4 @@
-﻿import {attr,button,field,select,result,box,escape} from './ui.js';
+import {attr,button,field,select,result,box,escape} from './ui.js';
 
 const initial=[
   ['Orion smoke suite','Active',12],['Vega regression','Paused',36],['Atlas checkout','Active',22],
@@ -10,8 +10,8 @@ const tableSchema={title:'Dynamic suites',item:'Suite',detail:'Owner code',unit:
 
 export function tables(context) {
   const {root}=context;
-  root.innerHTML=box('Static reference table','<div class="table-wrap"><table id="static-table" data-testid="static-table"><caption>Browser coverage</caption><thead><tr><th scope="col">Browser</th><th scope="col">Engine</th></tr></thead><tbody><tr><td>Chromium</td><td>Blink</td></tr><tr><td>Firefox</td><td>Gecko</td></tr><tr><td>WebKit</td><td>WebKit</td></tr></tbody></table></div>')+
-    box('XPath practice','<p>Find the action in the row whose first cell contains a suite name.</p><pre>'+escape("//table[@id='table-grid']//tr[td[1][normalize-space()='Orion smoke suite']]//button[normalize-space()='Edit']")+'</pre>')+'<div id="table-workspace" class="wide"></div>';
+  root.innerHTML=box('Static reference table','<div class="table-wrap" tabindex="0"><table id="static-table" data-testid="static-table"><caption>Browser coverage</caption><thead><tr><th scope="col">Browser</th><th scope="col">Engine</th></tr></thead><tbody><tr><td>Chromium</td><td>Blink</td></tr><tr><td>Firefox</td><td>Gecko</td></tr><tr><td>WebKit</td><td>WebKit</td></tr></tbody></table></div>')+
+    box('XPath practice','<p>Find the action in the row whose first cell contains a suite name.</p><pre tabindex="0">'+escape("//table[@id='table-grid']//tr[td[1][normalize-space()='Orion smoke suite']]//button[normalize-space()='Edit']")+'</pre>')+'<div id="table-workspace" class="wide"></div>';
   records(context,'table',tableSchema);
 }
 
@@ -57,7 +57,7 @@ function records({root,signal},prefix,schema,state=createState(schema)){
   const pageSize=4;
   mount.innerHTML=box(schema.title,(schema.help?'<p>'+schema.help+'</p>':'')+
     '<div class="row">'+f('search','Search records','search')+select(id('filter'),'Filter by status',['All',...schema.states])+'</div>'+
-    '<div class="table-wrap"><table '+attr(id('grid'))+'><thead><tr>'+[['name',schema.item],['detail',schema.detail],['amount',schema.unit],['status','Status']].map(([key,label])=>'<th scope="col" id="'+id('head-'+key)+'">'+b('sort-'+key,label)+'</th>').join('')+'<th scope="col">Actions</th></tr></thead><tbody id="'+id('rows')+'"></tbody></table></div>'+
+    '<div class="table-wrap" tabindex="0"><table '+attr(id('grid'))+'><thead><tr>'+[['name',schema.item],['detail',schema.detail],['amount',schema.unit],['status','Status']].map(([key,label])=>'<th scope="col" id="'+id('head-'+key)+'">'+b('sort-'+key,label)+'</th>').join('')+'<th scope="col">Actions</th></tr></thead><tbody id="'+id('rows')+'"></tbody></table></div>'+
     '<div class="row">'+b('previous','Previous')+result(id('page'))+b('next','Next')+'</div>'+
     '<form id="'+id('form')+'" novalidate><h3 id="'+id('form-title')+'">Add '+schema.item.toLowerCase()+'</h3>'+
     '<div class="row">'+f('name',schema.item+' reference','text','required maxlength="64"')+f('detail',schema.detail,'text','required maxlength="40"')+

@@ -1,4 +1,4 @@
-﻿import {attr,button,field,result,box} from './ui.js';
+import {attr,button,field,result,box} from './ui.js';
 
 export function waits({root,el,click,later,show}) {
   let generation=0, load=0;
@@ -21,7 +21,7 @@ export function advanced({root,el,on,click,later,show,signal}) {
   root.innerHTML=box('Shadow DOM','<div id="advanced-shadow" data-testid="advanced-shadow"></div>')+
     box('Upload and download',field('advanced-upload','Select a dummy file','file','accept=".txt,.json"')+result('advanced-file-result')+'<a '+attr('advanced-download')+' href="./data/practice-sample.json" download="jarvis-practice-sample.json">Download practice JSON</a>')+
     box('Broken resources','<p><a '+attr('advanced-broken-link')+' href="./assets/missing-practice-page.html" target="_blank" rel="noopener">Open intentional broken link</a></p>'+button('advanced-break-image','Load broken image')+'<div id="advanced-image-slot"></div>'+result('advanced-image-result'))+
-    box('Dates and calendar',field('advanced-date','Practice date','date')+'<div class="row">'+button('advanced-prev','Previous month')+button('advanced-next','Next month')+'</div><div class="table-wrap" id="advanced-calendar"></div>'+result('advanced-date-result'))+
+    box('Dates and calendar',field('advanced-date','Practice date','date')+'<div class="row">'+button('advanced-prev','Previous month')+button('advanced-next','Next month')+'</div><div class="table-wrap" tabindex="0" id="advanced-calendar"></div>'+result('advanced-date-result'))+
     box('Infinite scrolling','<div id="advanced-scroll" data-testid="advanced-scroll" class="scrollbox" tabindex="0" aria-label="Infinite records"></div>'+result('advanced-scroll-result'))+
     box('Tooltip and browser storage','<span class="tooltip-wrap">'+button('advanced-tooltip','Show tooltip','aria-describedby="advanced-tooltip-text"')+'<span class="tooltip" id="advanced-tooltip-text" role="tooltip">Practice tooltip</span></span>'+button('advanced-save','Write demo values')+button('advanced-read','Read demo values')+button('advanced-clear','Clear demo values')+result('advanced-storage-result'));
   const shadow=el('advanced-shadow').attachShadow({mode:'open'});
@@ -40,14 +40,15 @@ export function advanced({root,el,on,click,later,show,signal}) {
   const pad=n=>String(n).padStart(2,'0');
   function calendar(){
     const year=month.getFullYear(), m=month.getMonth(), last=new Date(year,m+1,0).getDate();
+    const monthLabel=month.toLocaleDateString('en',{month:'long',year:'numeric'});
     const cells=Array.from({length:Math.ceil((month.getDay()+last)/7)*7},(_,i)=>{
       const day=i-month.getDay()+1;
       if(day<1||day>last)return '<td></td>';
       const iso=year+'-'+pad(m+1)+'-'+pad(day);
-      return '<td>'+button('advanced-day-'+day,day,'data-date="'+iso+'" aria-label="'+iso+'" aria-pressed="'+(el('advanced-date').value===iso)+'"')+'</td>';
+      return '<td>'+button('advanced-day-'+day,day,'data-date="'+iso+'" aria-label="'+day+' '+monthLabel+'" aria-pressed="'+(el('advanced-date').value===iso)+'"')+'</td>';
     });
     const rows=[];while(cells.length)rows.push('<tr>'+cells.splice(0,7).join('')+'</tr>');
-    el('advanced-calendar').innerHTML='<table><caption>'+month.toLocaleDateString('en',{month:'long',year:'numeric'})+'</caption><thead><tr>'+['Su','Mo','Tu','We','Th','Fr','Sa'].map(day=>'<th scope="col">'+day+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>';
+    el('advanced-calendar').innerHTML='<table><caption>'+monthLabel+'</caption><thead><tr>'+['Su','Mo','Tu','We','Th','Fr','Sa'].map(day=>'<th scope="col">'+day+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>';
   }
   calendar();
   click('advanced-prev',()=>{month.setMonth(month.getMonth()-1);calendar();});

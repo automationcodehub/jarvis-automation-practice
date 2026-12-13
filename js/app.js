@@ -32,15 +32,33 @@ const moduleLink=(module,i)=>'<a href="#'+module.id+'"><span class="nav-number">
 nav.innerHTML='<a href="#dashboard"><span class="nav-number">⌂</span>Dashboard</a>'+modules.map(moduleLink).join('');
 byId('hub-navigation').innerHTML='<a href="#dashboard">Dashboard</a><a href="#explorer">Technology Explorer</a><a href="#my-learning">My learning</a><a href="#lab">Automation Practice Lab</a>';
 byId('hub-category-navigation').innerHTML=hubCatalog.map(category=>'<a href="'+categoryRoute(category.id)+'">'+escape(category.title)+'</a>').join('');
+const sidebarToggle=byId('sidebar-toggle');
+const sidebarNav=byId('sidebar');
+const toolbar=sidebarToggle.closest('.toolbar');
+new ResizeObserver(()=>{
+  document.documentElement.style.setProperty('--toolbar-height',toolbar.offsetHeight+'px');
+}).observe(toolbar);
 function sidebar(closed){
+  if(closed&&sidebarNav.contains(document.activeElement))sidebarToggle.focus();
   shell.classList.toggle('collapsed',closed);
-  byId('sidebar-toggle').setAttribute('aria-expanded',String(!closed));
+  sidebarToggle.setAttribute('aria-expanded',String(!closed));
 }
 sidebar(mobile.matches);
 mobile.addEventListener('change',event=>sidebar(event.matches));
-byId('sidebar-toggle').addEventListener('click',()=>sidebar(!shell.classList.contains('collapsed')));
-byId('sidebar').addEventListener('click',event=>{if(mobile.matches&&event.target.closest('a'))sidebar(true);});
-document.addEventListener('keydown',event=>{if(event.key==='Escape'&&mobile.matches&&!shell.classList.contains('collapsed')){sidebar(true);byId('sidebar-toggle').focus();}});
+sidebarToggle.addEventListener('click',()=>{
+  const opening=shell.classList.contains('collapsed');
+  sidebar(!opening);
+  if(opening&&mobile.matches)sidebarNav.querySelector('.brand').focus();
+});
+sidebarNav.addEventListener('click',event=>{
+  if(mobile.matches&&event.target.closest('a')&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey)sidebar(true);
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&mobile.matches&&!shell.classList.contains('collapsed')){
+    sidebar(true);
+    sidebarToggle.focus();
+  }
+});
 function announce(message){
   clearTimeout(toastTimer);byId('announcement').textContent=message;
   toastTimer=setTimeout(()=>{byId('announcement').textContent='';},2700);

@@ -1,4 +1,4 @@
-﻿import {escape,field,select,result} from './ui.js';
+import {escape,field,select,result} from './ui.js';
 
 const datasets={
   source:[[101,10],[102,15],[103,8]],
@@ -9,7 +9,7 @@ const samples={
   'Busy window':{times:[95,105,110,130,135,138,140,145,150,155,160,165,180,190,210,230,245,265,410,570],failures:2}
 };
 const rows=[[101,'PAID'],[102,'PENDING'],[103,'PAID'],[104,'CANCELLED']];
-const grid=(headers,rows)=>'<div class="table-wrap"><table><thead><tr>'+headers.map(header=>'<th scope="col">'+escape(header)+'</th>').join('')+'</tr></thead><tbody>'+
+const grid=(headers,rows)=>'<div class="table-wrap" tabindex="0"><table><thead><tr>'+headers.map(header=>'<th scope="col">'+escape(header)+'</th>').join('')+'</tr></thead><tbody>'+
   rows.map(row=>'<tr>'+row.map(value=>'<td>'+escape(value)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 const csv=rows=>rows.map(row=>row.join(',')).join('\n');
 const dataInput=(id,title,value)=>'<label for="'+id+'">'+title+'<textarea id="'+id+'" name="'+id+'" data-testid="'+id+'" rows="4" maxlength="2000" spellcheck="false">'+escape(value)+'</textarea></label>';

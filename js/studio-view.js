@@ -142,7 +142,7 @@ function renderPanel(panel,{course,lesson,active,signal,announce}){
       break;
     case 'architecture':
       panel.innerHTML=title('Tool architecture')+'<ol class="hub-flow" aria-label="Automation workflow">'+course.tool.architecture.map(step=>'<li>'+escape(step)+'</li>').join('')+'</ol>'+
-        p(course.tool.concepts)+title('Representative HTML and DOM structure')+'<pre><code>'+escape(lesson.html)+'</code></pre>'+p(lesson.advice);
+        p(course.tool.concepts)+title('Representative HTML and DOM structure')+'<pre tabindex="0"><code>'+escape(lesson.html)+'</code></pre>'+p(lesson.advice);
       break;
     case 'methods':{
       const reference=relatedDocs[lesson.id]?.[tool]??manuals[tool][1];
@@ -156,7 +156,7 @@ function renderPanel(panel,{course,lesson,active,signal,announce}){
         (lesson.id==='files'?p('Create sample.txt containing Jarvis in the root of your practice project before running the example.'):'')+
         p(tool==='selenium'?'APIs checked against official documentation. This Java example passed in JUnit with Selenium 4.53.0 and headless Chrome against the local preview.':
           'APIs checked against official documentation and snippet syntax checked. This example has not been executed in its external runner.')+
-        button('studio-copy-code','Copy code','data-copy="studio-code"')+'<pre><code id="studio-code">'+highlightCode(code)+'</code></pre>'+
+        button('studio-copy-code','Copy code','data-copy="studio-code"')+'<pre tabindex="0"><code id="studio-code">'+highlightCode(code)+'</code></pre>'+
         title('Line-by-line explanation')+numbered(explanation.map(({first,last,meaning})=>
           (first===last?'Line '+first:'Lines '+first+'–'+last)+'. '+meaning));
       break;
