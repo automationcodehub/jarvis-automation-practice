@@ -54,6 +54,7 @@ The build command stages the site in a fresh `dist/pages-*` directory and prints
 
 - Explorer card names include their visible text. Evidence loading updates logos in place so it preserves keyboard focus. The hub and Explorer each have a named search landmark.
 - The mobile sidebar starts below the full toolbar, focuses the brand link when opened, and returns focus to the toggle on Escape. Code examples and table scrollers are keyboard reachable. Calendar button names start with the visible day number and include the month and year.
+- The skip link has an explicit tab stop so keyboard users can reach it on the first Tab in WebKit.
 - The browser suite runs axe-core checks tagged WCAG 2.0 A/AA and WCAG 2.1 A/AA on representative hub, course, and lab routes. The suite also exercises skip-link focus, keyboard sidebar operation, and focus restoration.
 - Extent Reports uses its official Java repository and README over HTTPS. The catalog preserves the sunset notice. [Official Extent Reports repository](https://github.com/extent-framework/extentreports-java#extentreports-5)
 
@@ -65,10 +66,23 @@ The build command stages the site in a fresh `dist/pages-*` directory and prints
 | Chrome on Windows | 270 distinct Playwright cases passed across light and dark themes at 360, 768, and 1440 CSS pixels. The matrix was completed across a checkpointed run and targeted continuation. |
 | Tablet overflow regression | The first hosted Chromium run passed 268 of 270 cases and exposed document overflow on the Explicit Waits lesson in both tablet themes. Testing lessons now use a single column at tablet widths and wrap long text. Code examples retain horizontal scrolling. |
 | Accessibility | No axe-core violations on the 20 audited routes in any of the six theme and viewport combinations |
-| Firefox mobile smoke | Three cases passed when retried with one worker and a 90-second test limit. The initial run timed out before the Explorer download click, during sidebar measurement after the sidebar was visible, and during page setup. The isolated retries support a runtime-delay diagnosis. Firefox coverage is limited to those three mobile-light cases. |
+| Firefox on Windows | All 270 distinct cases passed across the matrix and isolated retries. The first run passed 267 and reported three timeouts. All three passed when retried. Six keyboard cases passed after the skip-link change. |
+| Playwright WebKit on Windows | All 270 distinct cases passed across the matrix and targeted reruns. The first run passed 262 and reported six skip-link focus failures and two route-batch timeouts. The explicit tab stop fixed all six focus failures. Both route batches passed on isolated retry. |
 | Pages staging | All 54 packaged files matched the public source files byte for byte, including `.nojekyll` |
 | Security and workflow review | npm reported zero known dependency vulnerabilities. The workflow passed actionlint. All three action pins matched their upstream release tags. GitHub confirmed that production Pages publishes from `main` at the repository root. |
-| External reachability | 205 of 213 website URLs and 209 of 213 documentation URLs returned successful responses. Azure Test Plans passed its recheck. Eleven URLs still returned HTTP 403 and Terraform returned HTTP 429. |
+| External reachability | Direct HTTPS confirmed 205 of 213 website URLs and 209 of 213 documentation URLs across the audit. The 12 outstanding URLs were rechecked. Public page content was independently confirmed for nine, and three exact destinations still have verified alternatives. |
+
+### External link follow-up
+
+The direct requests still returned eleven HTTP 403 responses and one HTTP 429. The public page review verified the intended content separately.
+
+| Destination | Direct response | Independent check |
+| --- | --- | --- |
+| ISO SQL standard, TestRail support and Oracle Cloud | 403 each | Public content confirmed for all three. [ISO](https://www.iso.org/standard/76583.html) · [TestRail](https://support.testrail.com/hc/en-us) · [Oracle Cloud](https://www.oracle.com/cloud/) |
+| Terraform | 429 | Product page confirmed. [HashiCorp](https://www.hashicorp.com/en/products/terraform) |
+| Snowflake, ReportPortal website and docs, Canva website and help | 403 each | Public content confirmed for all five. [Snowflake](https://www.snowflake.com/en/) · [ReportPortal](https://reportportal.io/) · [ReportPortal docs](https://reportportal.io/docs/) · [Canva](https://www.canva.com/) · [Canva Help](https://www.canva.com/help/) |
+| npm website | 403 | Exact destination unconfirmed. [Official npm docs](https://docs.npmjs.com/) · [Official npm CLI repository](https://github.com/npm/cli) |
+| GNU Bash website and manual | 403 each | Exact destinations unconfirmed. Equivalent project and manual pages were accessible. [Bash project page](https://tiswww.case.edu/php/chet/bash/bashtop.html) · [Bash reference manual](https://tiswww.case.edu/php/chet/bash/bashref.html) |
 
 ## Practice modules
 
@@ -185,10 +199,21 @@ Open **Technology Explorer** from the dashboard or sidebar. The cross-category d
 
 Planned entries say **Coming Soon** or **In Development**. Browser exercises use dummy values. Cloud, database and other external systems require their own environments when a lesson calls for them.
 
-## Publish after review
+## Phase 1 release checklist
 
-1. Review the CI results and generated static site package.
-2. With explicit approval, use the repository's configured Pages publishing method. The included `.nojekyll` file allows the static files to be served as authored.
-3. After publication, open [the project URL](https://automationcodehub.github.io/jarvis-automation-practice/) and verify the dashboard, a deep link such as `#api`, the nested frames and the download.
+- Confirm the draft PR points to the reviewed commit and the Windows and Linux jobs passed for that commit. Check the Firefox and WebKit results and review any unresolved vendor-link evidence.
+- Download the `github-pages` review artifact. Verify `.nojekyll` and compare the public files against the reviewed Git tree. [Draft PR](https://github.com/automationcodehub/jarvis-automation-practice/pull/1)
+- Record the current production Pages commit and workflow run as the rollback baseline. The observed production baseline is `14aa4b67c3c3f6609be28af6ef09fd9e20b5d6d8`. Refresh it immediately before release.
+- Obtain explicit approval before merging or publishing. Release tags and Phase 2 require separate explicit approval.
 
-[GitHub Pages publishing source instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+### Deployment plan
+
+1. After approval, mark the reviewed PR ready, obtain the required review, and merge through the repository's normal process. Pages publishes automatically from `main` at the repository root. The Phase 1 workflow uploads an artifact for review. [GitHub Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+2. Monitor the Pages deployment workflow for the merged commit and record its run and conclusion. Open the production URL after the deployment succeeds. [GitHub Actions](https://github.com/automationcodehub/jarvis-automation-practice/actions) [Jarvis Technology](https://automationcodehub.github.io/jarvis-automation-practice/)
+3. Check the dashboard, Explorer, an automation lesson, `#api`, nested frames, the JSON fixture and course notes downloads. Verify both themes, keyboard navigation and a mobile viewport. Record the deployed commit and smoke-test outcomes.
+
+### Rollback plan
+
+1. If Pages fails to publish, or a production smoke check finds a release-blocking regression, record the affected URL, deployed commit, workflow and reproduction steps. Check whether the previous deployment is still serving before authorizing a rollback.
+2. With explicit approval, create a revert PR using the actual integration commit or commit range. For a merge commit, revert against its first parent. For a squash merge, revert the squash commit. If other changes have landed since release, check the revert diff against the known-good public files and preserve unrelated updates.
+3. After approval and review, merge the revert through the usual process. Monitor the new Pages deployment, then verify the restored public files and repeat the production smoke checks. Record the rollback commit and deployment result. Keep the release branch and its evidence available for diagnosis.
