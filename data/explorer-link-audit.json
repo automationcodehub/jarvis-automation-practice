@@ -1,6 +1,6 @@
 {
   "date": "2026-12-12",
-  "method": "HTTPS GET with redirects. HTTP success verifies reachability only.",
+  "method": "HTTPS GET with redirects, with unresolved URLs rechecked on 2026-12-13. HTTP success verifies reachability only.",
   "records": {
     "intellij": {
       "website": {
@@ -844,7 +844,7 @@
     },
     "azure-test-plans": {
       "website": {
-        "status": 503,
+        "status": 200,
         "final": "https://azure.microsoft.com/en-us/products/devops/test-plans"
       },
       "docs": {
@@ -964,7 +964,7 @@
     },
     "loadrunner": {
       "website": {
-        "status": 444,
+        "status": 200,
         "final": "https://www.opentext.com/products/professional-performance-engineering"
       },
       "docs": {
@@ -1338,8 +1338,8 @@
         "final": "https://www.redhat.com/en/technologies/cloud-computing/openshift"
       },
       "docs": {
-        "status": 403,
-        "final": "https://docs.redhat.com/en/documentation/openshift_container_platform/"
+        "status": 200,
+        "final": "https://docs.redhat.com/en/documentation/red_hat_openshift/5.0"
       }
     },
     "terraform": {
@@ -1394,11 +1394,11 @@
     },
     "mysql": {
       "website": {
-        "status": 403,
+        "status": 200,
         "final": "https://www.mysql.com/"
       },
       "docs": {
-        "status": 403,
+        "status": 200,
         "final": "https://dev.mysql.com/doc/"
       }
     },
@@ -1474,11 +1474,11 @@
     },
     "mysql-workbench": {
       "website": {
-        "status": 403,
+        "status": 200,
         "final": "https://www.mysql.com/products/workbench/"
       },
       "docs": {
-        "status": 403,
+        "status": 200,
         "final": "https://dev.mysql.com/doc/workbench/en/"
       }
     },
@@ -1538,7 +1538,7 @@
         "final": "https://www.informatica.com/"
       },
       "docs": {
-        "status": 403,
+        "status": 200,
         "final": "https://docs.informatica.com/"
       }
     },
@@ -1674,7 +1674,7 @@
     },
     "splunk": {
       "website": {
-        "status": 403,
+        "status": 200,
         "final": "https://www.splunk.com/"
       },
       "docs": {
@@ -1884,12 +1884,12 @@
     },
     "extent": {
       "website": {
-        "status": 0,
-        "final": "https://extentreports.com/"
+        "status": 200,
+        "final": "https://github.com/extent-framework/extentreports-java"
       },
       "docs": {
         "status": 200,
-        "final": "https://github.com/extent-framework/extentreports-java"
+        "final": "https://github.com/extent-framework/extentreports-java#extentreports-5"
       }
     },
     "allure": {
@@ -1914,8 +1914,8 @@
     },
     "windows": {
       "website": {
-        "status": 403,
-        "final": "https://www.microsoft.com/windows/"
+        "status": 200,
+        "final": "https://www.microsoft.com/en-us/windows/"
       },
       "docs": {
         "status": 200,

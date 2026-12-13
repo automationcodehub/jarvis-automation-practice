@@ -1,4 +1,4 @@
-﻿import {hubCatalog,categoryRoute,learnRoute,difficulties} from './hub-catalog.js';
+import {hubCatalog,categoryRoute,learnRoute,difficulties} from './hub-catalog.js';
 import {courses} from './hub-lessons.js';
 import {modules} from './catalog.js';
 import {escape,button,field,result,select,highlightCode} from './ui.js';
@@ -149,7 +149,7 @@ export function createHub({root,storage,announce,labCompleted}) {
     }
 
     function snippet(id,value){
-      return button('hub-copy-'+id,'Copy '+id,'data-copy="hub-'+id+'"')+'<pre><code id="hub-'+id+'">'+highlightCode(value)+'</code></pre>';
+      return button('hub-copy-'+id,'Copy '+id,'data-copy="hub-'+id+'"')+'<pre tabindex="0"><code id="hub-'+id+'">'+highlightCode(value)+'</code></pre>';
     }
     const lessonBlocks=[
       ['Overview',paragraph(topic.overview)],

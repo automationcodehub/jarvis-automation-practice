@@ -1,0 +1,19 @@
+{
+  "name": "jarvis-automation-practice",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node tools/preview.mjs",
+    "test": "npm run test:node && npm run test:browser",
+    "test:node": "node --test tests/project.test.mjs",
+    "test:browser": "playwright test",
+    "build:pages": "node tools/package-pages.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "axe-core": "4.14.1"
+  }
+}

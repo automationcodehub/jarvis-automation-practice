@@ -215,7 +215,7 @@ function wireSyllabus(root,signal){
 function content(course,active,topics){
   const {tool,language,options}=course;
   const snippets=(id,source)=>button('automation-copy-'+id,'Copy '+id,'data-copy="automation-'+id+'"')+
-    '<pre><code id="automation-'+id+'">'+highlightCode(source)+'</code></pre>';
+    '<pre tabindex="0"><code id="automation-'+id+'">'+highlightCode(source)+'</code></pre>';
   const lessonLinks=topics.map(item=>'<a href="'+automationLessonRoute(course,item.id)+'">'+escape(item.title)+'</a>');
   const refs='<p><a href="'+(options.docs??tool.docs)+'" target="_blank" rel="noopener">Official '+tool.title+' setup guide</a>'+
     (tool.id==='cypress'?' · <a href="https://docs.cypress.io/app/references/trade-offs" target="_blank" rel="noopener">Cypress trade-offs</a>':'')+'</p>';
@@ -272,7 +272,7 @@ function renderPractice(root,course,scenario,signal,learning,announce,pageEl) {
     '<p><a href="'+scenario.route+'">Open original practice module</a></p>'+
     (code?'<div class="row module-actions">'+button('automation-bookmark','Bookmark lesson')+button('automation-complete','Mark lesson complete')+'</div>'+result('automation-lesson-status')+
       h('Automation code',p(course.title+' · '+(course.options.file??course.language.file))+button('automation-copy-example','Copy code','data-copy="automation-practice-code"')+
-        '<pre><code id="automation-practice-code">'+highlightCode(code)+'</code></pre>'+p(explainExample(course,scenario.id))):
+        '<pre tabindex="0"><code id="automation-practice-code">'+highlightCode(code)+'</code></pre>'+p(explainExample(course,scenario.id))):
       h(limitation?'Cypress limitation':'Binding-specific code Coming Soon',p(limitation?course.tool.limitation:'You can practice the scenario manually while the example for this binding is being prepared.')))+
     h('Interactive exercise',button('automation-reset','Reset exercise')+'<div class="exercise-grid automation-live-lab" id="automation-live-lab"></div>')+
     h('Student assignment',p(scenario.assignment))+

@@ -1,4 +1,4 @@
-﻿import {escape,button,field,select,result,highlightCode} from './ui.js';
+import {escape,button,field,select,result,highlightCode} from './ui.js';
 import {testingModules} from './testing-catalog.js';
 import {exerciseMarkup,bindTestingExercise} from './testing-exercises.js';
 
@@ -174,8 +174,8 @@ function renderTopic({root,module,course,topic,signal,learning,announce}) {
     section('Prerequisites and setup',p(course.guide.prerequisites)+p(course.guide.setup)+referenceLink(course))+
     section('Architecture diagram',flow(lesson.diagram))+
     section('Detailed concepts',list(lesson.concepts))+
-    section('Methods, commands and syntax',p(lesson.command)+(lesson.syntax?'<pre><code>'+highlightCode(lesson.syntax)+'</code></pre>':''))+
-    section('Example and line-by-line explanation',button('testing-copy','Copy code','data-copy="testing-code"')+'<pre><code id="testing-code">'+highlightCode(lesson.code)+'</code></pre>'+
+    section('Methods, commands and syntax',p(lesson.command)+(lesson.syntax?'<pre tabindex="0"><code>'+highlightCode(lesson.syntax)+'</code></pre>':''))+
+    section('Example and line-by-line explanation',button('testing-copy','Copy code','data-copy="testing-code"')+'<pre tabindex="0"><code id="testing-code">'+highlightCode(lesson.code)+'</code></pre>'+
       '<ol>'+lesson.explanation.map(line=>'<li>'+escape(line)+'</li>').join('')+'</ol>')+
     section('Real-time scenario',p(lesson.scenario))+
     section('Positive and negative test cases','<dl class="testing-definitions"><dt>Positive</dt><dd>'+escape(lesson.positive)+'</dd><dt>Negative</dt><dd>'+escape(lesson.negative)+'</dd></dl>')+

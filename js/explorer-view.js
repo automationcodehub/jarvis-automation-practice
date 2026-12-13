@@ -85,7 +85,7 @@ export function createExplorer({root,storage,announce,progressFor}){
       values.map(([value,label])=>'<option value="'+escape(value)+'">'+escape(label)+'</option>').join('');
     const checkbox=(id,label)=>'<label class="explorer-check"><input type="checkbox" id="'+id+'"> '+label+'</label>';
     root.innerHTML=crumbs('Technology Explorer',true)+heading('Technology Explorer','Discover tools across the Jarvis learning paths. Recommendations follow a learning sequence.')+
-      '<form class="panel explorer-filters" id="explorer-filters" role="search">'+
+      '<form class="panel explorer-filters" id="explorer-filters" role="search" aria-label="Technology Explorer">'+
       '<div class="explorer-filter-grid"><div class="explorer-search"><label for="explorer-search">Search technologies</label>'+
       '<input id="explorer-search" name="q" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="explorer-suggestions" placeholder="Search names, aliases and skills">'+
       '<ul id="explorer-suggestions" role="listbox" aria-label="Suggested technologies" hidden></ul></div>'+
@@ -131,9 +131,9 @@ export function createExplorer({root,storage,announce,progressFor}){
     }
 
     function card(item){
-      const tooltip='explorer-tip-'+item.id, name='explorer-name-'+item.id;
-      return '<a class="hub-card explorer-card" data-testid="explorer-card-'+item.id+'" href="'+escape(item.href)+'" aria-labelledby="'+name+'" aria-describedby="'+tooltip+'">'+logo(item)+
-        '<div class="explorer-card-body"><h3 id="'+name+'">'+escape(item.name)+'</h3>'+
+      const tooltip='explorer-tip-'+item.id;
+      return '<a class="hub-card explorer-card" data-testid="explorer-card-'+item.id+'" href="'+escape(item.href)+'" aria-describedby="'+tooltip+'">'+logo(item)+
+        '<div class="explorer-card-body"><h3>'+escape(item.name)+'</h3>'+
         '<small>'+escape(explorerCategories.get(item.category))+'</small><div class="explorer-badges">'+badge(item.status)+
         (bookmarks.has(item.id)?badge('Bookmarked'):'')+'</div></div>'+
         '<span id="'+tooltip+'" class="explorer-tooltip" role="tooltip">'+escape(item.skill)+
@@ -224,7 +224,15 @@ export function createExplorer({root,storage,announce,progressFor}){
       if(link&&!link.contains(event.relatedTarget))delete link.dataset.tooltipDismissed;
     },{signal});
     saveFilters();draw();
-    loadExplorerEvidence().then(()=>{if(!signal.aborted)draw();});
+    loadExplorerEvidence().then(()=>{
+      if(signal.aborted)return;
+      for(const item of displayed){
+        if(!item.logo)continue;
+        const card=results.querySelector('[data-testid="explorer-card-'+item.id+'"]');
+        card.querySelector('.explorer-logo').outerHTML=logo(item);
+        watchLogos(card,signal);
+      }
+    });
   }
 
   function decorate(item,signal,standalone=false){
